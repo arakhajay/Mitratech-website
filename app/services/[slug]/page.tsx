@@ -1,13 +1,13 @@
 import React from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Sparkles, CheckCircle2, ArrowRight, Zap } from "lucide-react";
 import { SERVICES_DATA } from "@/constants/servicesData";
 import { BLOG_POSTS } from "@/constants/blogData";
 import { getServiceSchema, getFAQSchema, getBreadcrumbSchema } from "@/lib/jsonld";
 import { CtaBanner } from "@/components/home/CtaBanner";
+import { PageHeader, Section, Dim, FactList } from "@/components/ui/kit";
+import { FaqList } from "@/components/home/FaqPreview";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -65,189 +65,140 @@ export default async function ServiceDetailPage({ params }: Props) {
     { name: service.title, url: `https://www.mitratechservices.in/services/${service.slug}` },
   ]);
 
-  // Match relevant blog articles for topical hub-and-spoke linking
+  // Related articles for hub-and-spoke linking
   const relatedBlogs = BLOG_POSTS.slice(0, 3);
+  const others = SERVICES_DATA.filter((s) => s.slug !== service.slug);
 
   return (
-    <div className="space-y-20 py-10">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      {/* Service Detail Hero Header */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
-            <div className="inline-flex items-center space-x-2 text-xs font-bold text-cyan-400 uppercase tracking-widest bg-cyan-500/10 px-4 py-2 rounded-full border border-cyan-500/20">
-              <Sparkles className="w-4 h-4" />
-              <span>Service Deep Dive</span>
-            </div>
+      <PageHeader
+        crumbs={[{ name: "Home", href: "/" }, { name: "Services", href: "/services" }, { name: service.title }]}
+        title={service.title}
+        lead={service.fullDescription}
+      >
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link href="/contact" className="btn btn-accent">Request a proposal</Link>
+          <p className="figure text-[0.9375rem] text-ink">from {service.pricingStarting}</p>
+        </div>
+      </PageHeader>
 
-            <h1 className="text-4xl sm:text-6xl font-extrabold font-heading text-white tracking-tight">
-              {service.title}
-            </h1>
-
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
-              {service.fullDescription}
-            </p>
-
-            <div className="flex flex-wrap gap-2 pt-2">
-              {service.subCategories.map((sub, i) => (
-                <span
-                  key={i}
-                  className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-cyan-300"
-                >
-                  {sub}
-                </span>
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="h-section">What you get</h2>
+            <ul className="mt-8 space-y-2">
+              {service.subCategories.map((sub) => (
+                <li key={sub} className="text-ink-2">{sub}</li>
               ))}
-            </div>
-
-            <div className="pt-4 flex items-center space-x-4">
-              <Link
-                href="/contact"
-                className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold text-sm shadow-lg shadow-blue-500/25 flex items-center space-x-2"
-              >
-                <span>Request Proposal for {service.title}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+            </ul>
           </div>
-
-          <div className="relative h-80 sm:h-96 rounded-3xl overflow-hidden border border-slate-800 shadow-2xl">
-            <Image
-              src={service.heroImage}
-              alt={service.title}
-              fill
-              className="object-cover"
-            />
+          <div className="lg:col-span-8">
+            <FactList items={service.features.map((f) => ({ term: f.title, detail: f.description }))} />
           </div>
         </div>
-      </section>
+      </Section>
 
-      {/* Core Features Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="text-center max-w-2xl mx-auto">
-          <h2 className="text-3xl font-bold font-heading text-white">Service Features & Deliverables</h2>
-          <p className="text-slate-400 text-sm mt-2">What you receive when partnering with MitraTech for {service.title}.</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {service.features.map((feat, idx) => (
-            <div key={idx} className="p-6 rounded-2xl glass-panel border border-slate-800 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-600/20 text-cyan-400 flex items-center justify-center">
-                <Zap className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold font-heading text-white">{feat.title}</h3>
-              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{feat.description}</p>
-            </div>
+      <Section tone="well">
+        <h2 className="h-section">How the work runs</h2>
+        <Dim
+          className="mt-14 hidden lg:grid"
+          segments={service.process.map((p) => ({
+            tag: String(p.step).padStart(2, "0"),
+            body: (
+              <>
+                <p className="font-medium text-ink">{p.title}</p>
+                <p className="mt-1 text-sm text-ink-2">{p.description}</p>
+              </>
+            ),
+          }))}
+        />
+        <ol className="mt-10 border-t border-rule lg:hidden">
+          {service.process.map((p) => (
+            <li key={p.step} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-rule py-4">
+              <span className="figure text-sm text-ink-2">{String(p.step).padStart(2, "0")}</span>
+              <span>
+                <span className="block font-medium text-ink">{p.title}</span>
+                <span className="mt-1 block text-sm text-ink-2">{p.description}</span>
+              </span>
+            </li>
           ))}
-        </div>
-      </section>
+        </ol>
+      </Section>
 
-      {/* Business Benefits */}
-      <section className="max-w-5xl mx-auto px-4 bg-slate-950/50 py-12 rounded-3xl border border-slate-800 space-y-6">
-        <h2 className="text-2xl font-bold font-heading text-white text-center">Business Impact & Benefits</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {service.benefits.map((benefit, idx) => (
-            <div key={idx} className="flex items-start space-x-3 p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-              <span className="text-xs sm:text-sm text-slate-300">{benefit}</span>
-            </div>
-          ))}
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 className="h-section">Why it pays off</h2>
+            <ul className="mt-8 border-t border-rule">
+              {service.benefits.map((b) => (
+                <li key={b} className="border-b border-rule py-4 text-ink-2">{b}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <h2 className="h-section">Tools we use</h2>
+            <table className="mt-8 w-full text-left">
+              <thead>
+                <tr className="text-sm text-muted">
+                  <th className="pb-3 font-normal">Tool</th>
+                  <th className="pb-3 font-normal">Used for</th>
+                </tr>
+              </thead>
+              <tbody>
+                {service.techStack.map((t) => (
+                  <tr key={t.name} className="border-t border-rule">
+                    <td className="py-3 pr-4 text-ink">{t.name}</td>
+                    <td className="py-3 text-ink-2">{t.category}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
-      </section>
+      </Section>
 
-      {/* Process Timeline */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <h2 className="text-3xl font-bold font-heading text-white text-center">Implementation Process</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {service.process.map((step) => (
-            <div key={step.step} className="p-5 rounded-2xl glass-panel border border-slate-800 space-y-2">
-              <div className="text-xs font-bold text-cyan-400">Step 0{step.step}</div>
-              <h3 className="text-base font-bold font-heading text-white">{step.title}</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">{step.description}</p>
-            </div>
-          ))}
+      <Section tone="well">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <h2 className="h-section lg:col-span-4">Questions about {service.title.toLowerCase()}</h2>
+          <div className="lg:col-span-8">
+            <FaqList items={service.faqs.map((f, i) => ({ id: `${service.slug}-${i}`, question: f.question, answer: f.answer }))} />
+          </div>
         </div>
-      </section>
+      </Section>
 
-      {/* Tech Stack */}
-      <section className="max-w-5xl mx-auto px-4 text-center space-y-6">
-        <h2 className="text-2xl font-bold font-heading text-white">Technology Stack Used</h2>
-        <div className="flex flex-wrap justify-center gap-3">
-          {service.techStack.map((tech, idx) => (
-            <div key={idx} className="px-4 py-2.5 rounded-xl glass-panel border border-slate-800 text-xs font-semibold text-white flex items-center space-x-2">
-              <span className="w-2 h-2 rounded-full bg-cyan-400" />
-              <span>{tech.name}</span>
-              <span className="text-[10px] text-slate-500">({tech.category})</span>
-            </div>
-          ))}
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <h2 className="h-card">Further reading</h2>
+            <ul className="mt-4 border-t border-rule">
+              {relatedBlogs.map((blog) => (
+                <li key={blog.slug} className="border-b border-rule">
+                  <Link href={`/blog/${blog.slug}`} className="block py-4 text-ink hover:text-accent-deep">{blog.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <h2 className="h-card">Other services</h2>
+            <ul className="mt-4 border-t border-rule">
+              {others.map((s) => (
+                <li key={s.slug} className="border-b border-rule">
+                  <Link href={`/services/${s.slug}`} className="flex items-baseline justify-between gap-4 py-4 text-ink hover:text-accent-deep">
+                    <span>{s.title}</span>
+                    <span className="figure text-sm text-muted">from {s.pricingStarting}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </section>
-
-      {/* FAQs */}
-      <section className="max-w-4xl mx-auto px-4 space-y-6">
-        <h2 className="text-2xl font-bold font-heading text-white text-center">Frequently Asked Questions</h2>
-        <div className="space-y-4">
-          {service.faqs.map((faq, idx) => (
-            <div key={idx} className="p-6 rounded-2xl glass-panel border border-slate-800 space-y-2">
-              <h3 className="text-base font-bold text-white">{faq.question}</h3>
-              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{faq.answer}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Hub-and-Spoke: Related Insights & Deep-Dive Guides */}
-      <section className="max-w-6xl mx-auto px-4 space-y-6">
-        <div className="text-center space-y-2">
-          <div className="text-xs font-bold text-cyan-400 uppercase tracking-wider">Topical Authority</div>
-          <h2 className="text-2xl sm:text-3xl font-bold font-heading text-white">
-            Related Insights & Engineering Guides
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
-          {relatedBlogs.map((blog) => (
-            <Link
-              key={blog.id}
-              href={`/blog/${blog.slug}`}
-              className="group p-5 rounded-2xl glass-panel border border-slate-800 hover:border-blue-500/50 transition-all flex flex-col justify-between"
-            >
-              <div className="space-y-3">
-                <span className="text-[11px] font-semibold text-cyan-300 uppercase tracking-wider">
-                  {blog.category}
-                </span>
-                <h3 className="text-base font-bold font-heading text-white group-hover:text-blue-400 transition-colors">
-                  {blog.title}
-                </h3>
-                <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
-                  {blog.excerpt}
-                </p>
-              </div>
-
-              <div className="pt-4 flex items-center justify-between text-xs text-slate-500 border-t border-slate-800/80 mt-4">
-                <span>{blog.readTime}</span>
-                <span className="text-cyan-400 font-semibold group-hover:translate-x-1 transition-transform flex items-center space-x-1">
-                  <span>Read Guide</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      </Section>
 
       <CtaBanner />
-    </div>
+    </>
   );
 }

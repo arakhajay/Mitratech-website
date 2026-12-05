@@ -5,14 +5,14 @@ export const COMPANY_INFO = {
   founder: "Ajay Arakh",
   founderRole: "Founder & Director",
   aboutShort:
-    "Mitratech Services (OPC) Pvt Ltd is a premier software development and digital marketing agency based in Pune, India. We build high-performance web applications, modern websites, and digital growth campaigns that scale businesses.",
+    "Mitratech Services (OPC) Pvt Ltd is a founder-led software studio in Pune, India. We design and build websites and web applications, and run digital marketing campaigns.",
   aboutLong:
     "Founded by Ajay Arakh in Pune, Maharashtra, Mitratech Services (OPC) Pvt Ltd was established with a singular mission: to deliver enterprise-grade digital engineering and high-impact UI/UX design to fast-growing businesses. We engineer modern Next.js web applications, custom SaaS platforms, high-converting digital storefronts, and precision PPC growth campaigns.",
   stats: [
     { label: "Engineering Stack", value: "Next.js 15 & React 19", suffix: "" },
     { label: "Performance Target", value: "95+ Core Web Vitals", suffix: "" },
     { label: "Design System", value: "Custom Figma UI/UX", suffix: "" },
-    { label: "Technical Support", value: "24/7 Dedicated", suffix: "" },
+    { label: "Support", value: "Mon to Sat, 9 to 7 IST", suffix: "" },
   ],
   contact: {
     email: "support@mitratechservices.in",
@@ -58,7 +58,7 @@ export const COMPANY_INFO = {
     { year: "2022", title: "Foundation in Pune", description: "Established Mitratech Services (OPC) Pvt Ltd as a specialized digital studio in Pune, Maharashtra." },
     { year: "2023", title: "Full-Stack & Cloud Scale", description: "Expanded engineering capabilities across Next.js, Node.js, and serverless cloud infrastructure." },
     { year: "2024", title: "Proprietary SaaS Solutions", description: "Engineered proprietary software solutions including AI agents and web scraping engines." },
-    { year: "2025", title: "Global Client Expansion", description: "Delivered web applications and growth marketing campaigns for clients across India, North America, and Europe." },
-    { year: "2026", title: "Next-Gen Agency Platform", description: "Continuous innovation in AI-assisted workflows, headless architectures, and enterprise performance engineering." },
+    { year: "2025", title: "Zivox Agent and LeadSpark live", description: "Launched both products publicly: zivoxagent.com and the LeadSpark web app." },
+    { year: "2026", title: "Studio and products together", description: "Client work and our own products, built on the same Next.js stack." },
   ],
 };

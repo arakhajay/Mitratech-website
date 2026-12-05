@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
+import { Rethink_Sans, IBM_Plex_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
@@ -8,26 +8,28 @@ import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { StickyQuoteCTA } from "@/components/layout/StickyQuoteCTA";
 import { getOrganizationSchema, getLocalBusinessSchema } from "@/lib/jsonld";
 
-const spaceGrotesk = Space_Grotesk({
+const rethink = Rethink_Sans({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-rethink",
+  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
-const inter = Inter({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-inter",
-  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-plex-mono",
+  weight: ["400", "500"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.mitratechservices.in"),
   title: {
-    default: "MitraTech | Transforming Ideas into Powerful Digital Solutions",
+    default: "MitraTech | Websites, web apps and SaaS, built in Pune",
     template: "%s | MitraTech",
   },
   description:
-    "Mitratech Services (OPC) Pvt Ltd is a premier software development and digital marketing agency based in Pune, India. Specializing in custom website design, Next.js web applications, SaaS platforms, branding, and Google Ads PPC growth.",
+    "Mitratech Services (OPC) Pvt Ltd is a founder-led software studio in Pune, India. We design and build websites, Next.js web applications and SaaS platforms, and run branding and Google Ads campaigns.",
   keywords: [
     "MitraTech",
     "Mitratech Services",
@@ -63,22 +65,22 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "https://www.mitratechservices.in/",
     siteName: "Mitratech Services (OPC) Pvt Ltd",
-    title: "MitraTech | Transforming Ideas into Powerful Digital Solutions",
+    title: "MitraTech | Websites, web apps and SaaS, built in Pune",
     description:
-      "Enterprise-grade website design, full-stack Next.js web applications, SaaS engineering, and high-ROI digital marketing from Pune, India.",
+      "Website design, Next.js web applications, SaaS engineering and digital marketing from a founder-led studio in Pune, India.",
     images: [
       {
         url: "https://www.mitratechservices.in/og-image.png",
         width: 1200,
         height: 630,
-        alt: "MitraTech Enterprise Digital Agency",
+        alt: "MitraTech, a software studio in Pune",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MitraTech | Enterprise Digital Products & Web Development",
-    description: "Building digital experiences that grow businesses worldwide.",
+    title: "MitraTech | Websites, web apps and SaaS, built in Pune",
+    description: "A founder-led software studio in Pune, India.",
     images: ["https://www.mitratechservices.in/og-image.png"],
   },
   robots: {
@@ -105,7 +107,7 @@ export default function RootLayout({
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
   return (
-    <html lang="en-IN" className={`dark ${spaceGrotesk.variable} ${inter.variable}`}>
+    <html lang="en-IN" className={`${rethink.variable} ${plexMono.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -116,7 +118,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localSchema) }}
         />
       </head>
-      <body className="min-h-screen bg-[#0F172A] text-[#F8FAFC] antialiased selection:bg-blue-600 selection:text-white">
+      <body className="min-h-screen bg-paper text-ink antialiased">
         {gaId && (
           <>
             <Script
@@ -145,7 +147,7 @@ export default function RootLayout({
           </Script>
         )}
         <Navbar />
-        <main className="pt-20 min-h-screen">{children}</main>
+        <main id="main" className="min-h-screen pt-16">{children}</main>
         <Footer />
         <StickyQuoteCTA />
         <FloatingWhatsApp />

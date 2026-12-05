@@ -1,112 +1,88 @@
 "use client";
 
 import React, { useState } from "react";
-import { HelpCircle, ChevronDown, Search } from "lucide-react";
 import { FAQ_ITEMS } from "@/constants/faqData";
 import { getFAQSchema } from "@/lib/jsonld";
 import { CtaBanner } from "@/components/home/CtaBanner";
+import { FaqList } from "@/components/home/FaqPreview";
+import { PageHeader } from "@/components/ui/kit";
+import { cn } from "@/lib/utils";
 
 export function FaqContent() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const categories = ["All", "General", "Process & Delivery", "Pricing & Contracts", "Technical"];
 
   const filteredFaqs = FAQ_ITEMS.filter((faq) => {
     const matchesCategory = activeCategory === "All" || faq.category === activeCategory;
-    const matchesSearch =
-      faq.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      faq.answer.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
+    const q = searchQuery.toLowerCase();
+    return matchesCategory && (faq.question.toLowerCase().includes(q) || faq.answer.toLowerCase().includes(q));
   });
 
   const faqSchema = getFAQSchema(FAQ_ITEMS);
 
   return (
-    <div className="space-y-16 py-10">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <PageHeader
+        crumbs={[{ name: "Home", href: "/" }, { name: "FAQ" }]}
+        title="Questions and straight answers"
+        lead="Pricing, process, contracts and the technical side. If yours is missing, call or WhatsApp us."
       />
-      {/* Hero & Search */}
-      <section className="text-center max-w-4xl mx-auto px-4 space-y-6">
-        <div className="inline-flex items-center space-x-2 text-xs font-bold text-cyan-400 uppercase tracking-widest bg-cyan-500/10 px-4 py-2 rounded-full border border-cyan-500/20">
-          <HelpCircle className="w-4 h-4" />
-          <span>Knowledge Center</span>
-        </div>
 
-        <h1 className="text-4xl sm:text-6xl font-extrabold font-heading text-white tracking-tight">
-          Frequently Asked <span className="gradient-text-cyan-blue">Questions.</span>
-        </h1>
-
-        <div className="max-w-xl mx-auto space-y-4">
-          <div className="relative">
-            <Search className="absolute left-4 top-3.5 w-5 h-5 text-slate-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search questions or keywords..."
-              className="w-full pl-12 pr-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500"
-            />
-          </div>
-
-          <div className="flex flex-wrap justify-center gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
-                  activeCategory === cat
-                    ? "bg-blue-600 text-white shadow-lg shadow-blue-500/25"
-                    : "bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Accordions - Answers in DOM for crawlers */}
-      <section className="max-w-4xl mx-auto px-4 space-y-4">
-        {filteredFaqs.map((faq, idx) => {
-          const isOpen = openIndex === idx;
-          return (
-            <div
-              key={faq.id}
-              className="rounded-2xl glass-panel border border-slate-800 overflow-hidden transition-colors"
-            >
-              <button
-                onClick={() => setOpenIndex(isOpen ? null : idx)}
-                aria-expanded={isOpen}
-                className="w-full p-6 text-left flex items-center justify-between space-x-4 focus:outline-none"
-              >
-                <span className="text-base sm:text-lg font-bold font-heading text-white hover:text-blue-400 transition-colors">
-                  {faq.question}
-                </span>
-                <ChevronDown
-                  className={`w-5 h-5 text-cyan-400 shrink-0 transition-transform duration-300 ${
-                    isOpen ? "rotate-180" : ""
-                  }`}
+      <section className="py-16 md:py-24">
+        <div className="container-page grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-24 space-y-6">
+              <div>
+                <label htmlFor="faq-search" className="field-label">Search</label>
+                <input
+                  id="faq-search"
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="field"
                 />
-              </button>
-
-              <div
-                className={`px-6 pb-6 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/80 pt-4 ${
-                  isOpen ? "block" : "hidden"
-                }`}
-              >
-                {faq.answer}
               </div>
+              <fieldset>
+                <legend className="field-label">Topic</legend>
+                <div className="flex flex-wrap gap-2 lg:flex-col lg:items-start">
+                  {categories.map((cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setActiveCategory(cat)}
+                      aria-pressed={activeCategory === cat}
+                      className={cn(
+                        "inline-flex min-h-10 items-center rounded-control px-3 text-[0.9375rem] transition-colors duration-short",
+                        activeCategory === cat ? "bg-ink text-paper" : "text-ink-2 hover:bg-paper-2 hover:text-ink"
+                      )}
+                    >
+                      {cat === "All" ? "All topics" : cat}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              <p className="text-sm text-muted" aria-live="polite">{filteredFaqs.length} of {FAQ_ITEMS.length} questions</p>
             </div>
-          );
-        })}
+          </div>
+          <div className="lg:col-span-8">
+            {filteredFaqs.length ? (
+              <FaqList key={activeCategory + searchQuery} items={filteredFaqs} />
+            ) : (
+              <div className="border-t border-rule-strong pt-8">
+                <p className="text-lg text-ink">No question matches “{searchQuery}”.</p>
+                <button type="button" onClick={() => { setSearchQuery(""); setActiveCategory("All"); }} className="btn btn-quiet btn-sm mt-4">
+                  Show all questions
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
       </section>
 
       <CtaBanner />
-    </div>
+    </>
   );
 }

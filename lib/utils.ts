@@ -11,5 +11,5 @@ export function formatDate(dateString: string): string {
     month: "long",
     day: "numeric",
   };
-  return new Date(dateString).toLocaleDateString("en-US", options);
+  return new Date(dateString).toLocaleDateString("en-IN", options);
 }

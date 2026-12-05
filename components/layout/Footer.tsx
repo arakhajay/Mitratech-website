@@ -1,235 +1,89 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import Image from "next/image";
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Clock,
-  Send,
-  CheckCircle2,
-  ExternalLink,
-  MessageCircle,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Wordmark } from "@/components/ui/kit";
 import { COMPANY_INFO } from "@/constants/companyData";
 import { SERVICES_DATA } from "@/constants/servicesData";
+import { PRODUCTS_DATA } from "@/constants/productsData";
 
 export function Footer() {
-  const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newsletterEmail) return;
-    setSubscribed(true);
-    setNewsletterEmail("");
-    setTimeout(() => setSubscribed(false), 4000);
-  };
-
   const whatsappUrl = `https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent(
     "Hello Mitratech Services, I would like to enquire about your digital services."
   )}`;
+  const year = new Date().getFullYear();
+
+  const col = "space-y-3 text-[0.9375rem]";
+  const head = "mb-4 text-sm font-medium text-muted";
 
   return (
-    <footer className="relative bg-slate-950 text-slate-300 pt-16 pb-12 overflow-hidden border-t border-slate-800">
-      {/* Background Ambient Glowing Elements */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 rounded-full bg-blue-600/10 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-purple-600/10 blur-[120px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-12 border-b border-slate-800/80">
-          {/* Brand Info & Direct Communication */}
-          <div className="lg:col-span-2 space-y-4 pr-4">
-            <Link href="/" className="inline-flex items-center group" aria-label="MitraTech Home">
-              <Image
-                src="/logo.svg"
-                alt="Mitratech Services"
-                width={190}
-                height={44}
-                className="h-10 w-auto object-contain transition-transform group-hover:scale-105"
-              />
-            </Link>
-
-            <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              {COMPANY_INFO.aboutShort}
-            </p>
-
-            {/* Newsletter */}
-            <div className="pt-2">
-              <h4 className="text-xs font-semibold text-white uppercase tracking-wider mb-2">
-                Subscribe to Digital Growth Insights
-              </h4>
-              {subscribed ? (
-                <div className="flex items-center space-x-2 text-emerald-400 text-xs font-medium bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
-                  <CheckCircle2 className="w-4 h-4" />
-                  <span>Subscribed! Check your inbox for updates.</span>
-                </div>
-              ) : (
-                <form onSubmit={handleSubscribe} className="flex max-w-sm">
-                  <input
-                    type="email"
-                    value={newsletterEmail}
-                    onChange={(e) => setNewsletterEmail(e.target.value)}
-                    placeholder="Enter your work email"
-                    required
-                    className="w-full px-3.5 py-2.5 rounded-l-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-blue-500"
-                  />
-                  <button
-                    type="submit"
-                    className="px-4 py-2.5 rounded-r-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center justify-center transition-colors"
-                    aria-label="Subscribe to newsletter"
-                  >
-                    <Send className="w-3.5 h-3.5" />
-                  </button>
-                </form>
-              )}
-            </div>
-
-            {/* Instant Contact Button */}
-            <div className="pt-2">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 text-xs font-semibold transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>Chat on WhatsApp</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-4">
-              Company
-            </h4>
-            <ul className="space-y-2 text-xs text-slate-400">
-              <li>
-                <Link href="/" className="hover:text-blue-400 transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-blue-400 transition-colors">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/services" className="hover:text-blue-400 transition-colors">
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/pricing" className="hover:text-blue-400 transition-colors">
-                  Pricing Plans
-                </Link>
-              </li>
-              <li>
-                <Link href="/faq" className="hover:text-blue-400 transition-colors">
-                  FAQs & Knowledge
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-blue-400 transition-colors">
-                  Contact Us
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* SaaS Products */}
-          <div>
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-4">
-              SaaS Products
-            </h4>
-            <ul className="space-y-2 text-xs text-slate-400">
-              <li>
-                <Link href="/products" className="hover:text-cyan-400 font-semibold transition-colors">
-                  Products Hub
-                </Link>
-              </li>
-              <li>
-                <Link href="/products/zivox-agent" className="hover:text-cyan-400 transition-colors">
-                  Zivox Agent (AI Bot)
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="https://www.zivoxagent.com/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-slate-500 hover:text-cyan-400 transition-colors flex items-center space-x-1"
-                >
-                  <span>Zivox Official App</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </li>
-              <li className="pt-1">
-                <Link href="/products/leadspark" className="hover:text-purple-400 transition-colors">
-                  LeadSpark AI Scraper
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="https://leadspark-apify.vercel.app/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-slate-500 hover:text-purple-400 transition-colors flex items-center space-x-1"
-                >
-                  <span>LeadSpark App</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Reach Us */}
-          <div>
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-4">
-              Reach Us
-            </h4>
-            <ul className="space-y-2.5 text-xs text-slate-400">
-              <li className="flex items-start space-x-2.5">
-                <MapPin className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
-                <span>{COMPANY_INFO.contact.address}</span>
-              </li>
-              <li className="flex items-center space-x-2.5">
-                <Phone className="w-4 h-4 text-cyan-400 shrink-0" />
-                <a href={COMPANY_INFO.contact.telLink} className="hover:text-cyan-300 transition-colors">
-                  {COMPANY_INFO.contact.phone}
-                </a>
-              </li>
-              <li className="flex items-center space-x-2.5">
-                <Mail className="w-4 h-4 text-purple-400 shrink-0" />
-                <a href={`mailto:${COMPANY_INFO.contact.email}`} className="hover:text-purple-300 transition-colors">
-                  {COMPANY_INFO.contact.email}
-                </a>
-              </li>
-              <li className="flex items-start space-x-2.5">
-                <Clock className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <span>{COMPANY_INFO.contact.hours}</span>
-              </li>
-            </ul>
-          </div>
+    <footer className="border-t border-rule bg-paper-2">
+      <div className="container-page grid gap-12 py-16 md:grid-cols-12 md:py-20">
+        <div className="md:col-span-4 space-y-5">
+          <Wordmark />
+          <p className="max-w-xs text-ink-2">
+            A founder-led software studio in Hadapsar, Pune. Registered as {COMPANY_INFO.name}.
+          </p>
+          <ul className="space-y-2 text-[0.9375rem]">
+            <li>
+              <a href={COMPANY_INFO.contact.telLink} className="link-quiet figure text-[0.9375rem]">{COMPANY_INFO.contact.phone}</a>
+            </li>
+            <li>
+              <a href={`mailto:${COMPANY_INFO.contact.email}`} className="link-quiet">{COMPANY_INFO.contact.email}</a>
+            </li>
+            <li>
+              <a href={whatsappUrl} target="_blank" rel="noreferrer" className="link-quiet">WhatsApp</a>
+            </li>
+          </ul>
         </div>
 
-        {/* Bottom Copyright & Legal */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 space-y-4 sm:space-y-0">
-          <p>© {new Date().getFullYear()} Mitratech Services (OPC) Pvt Ltd. All rights reserved.</p>
-          <div className="flex items-center space-x-6">
-            <Link href="/privacy" className="hover:text-slate-300 transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="hover:text-slate-300 transition-colors">
-              Terms & Conditions
-            </Link>
-            <Link href="/faq" className="hover:text-slate-300 transition-colors">
-              FAQs
-            </Link>
-          </div>
+        <nav aria-label="Company" className="md:col-span-2">
+          <h2 className={head}>Company</h2>
+          <ul className={col}>
+            <li><Link href="/" className="link-quiet">Home</Link></li>
+            <li><Link href="/about" className="link-quiet">About</Link></li>
+            <li><Link href="/pricing" className="link-quiet">Pricing</Link></li>
+            <li><Link href="/blog" className="link-quiet">Blog</Link></li>
+            <li><Link href="/faq" className="link-quiet">FAQ</Link></li>
+            <li><Link href="/contact" className="link-quiet">Contact</Link></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Services" className="md:col-span-3">
+          <h2 className={head}><Link href="/services" className="link-quiet text-muted">Services</Link></h2>
+          <ul className={col}>
+            {SERVICES_DATA.map((s) => (
+              <li key={s.id}><Link href={`/services/${s.slug}`} className="link-quiet">{s.title}</Link></li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Products" className="md:col-span-3">
+          <h2 className={head}><Link href="/products" className="link-quiet text-muted">Products</Link></h2>
+          <ul className={col}>
+            {PRODUCTS_DATA.map((p) => (
+              <li key={p.id} className="flex items-center gap-3">
+                <Link href={`/products/${p.slug}`} className="link-quiet">{p.name}</Link>
+                <a href={p.externalUrl} target="_blank" rel="noreferrer" aria-label={`Open ${p.name}`} className="text-muted hover:text-ink">
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-sm text-ink-2">
+            {COMPANY_INFO.contact.address}
+            <br />
+            {COMPANY_INFO.contact.hours}
+          </p>
+        </nav>
+      </div>
+
+      <div className="border-t border-rule">
+        <div className="container-page flex flex-col gap-3 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© {year} {COMPANY_INFO.name}</p>
+          <ul className="flex gap-6">
+            <li><Link href="/privacy" className="link-quiet text-muted">Privacy</Link></li>
+            <li><Link href="/terms" className="link-quiet text-muted">Terms</Link></li>
+          </ul>
         </div>
       </div>
     </footer>

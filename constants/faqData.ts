@@ -11,7 +11,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     id: "faq-2",
     category: "General",
     question: "Where is MitraTech located and do you serve international clients?",
-    answer: "Our registered office is located in Handewadi, Hadapsar, Pune, Maharashtra 411028, India. We serve clients across India as well as internationally across North America, Europe, the Middle East, and Australia with seamless remote communication via Slack, Google Meet, and Notion.",
+    answer: "Our registered office is located in Handewadi, Hadapsar, Pune, Maharashtra 411028, India. We work with clients in Pune, across India and remotely, over Slack, Google Meet and Notion.",
   },
   {
     id: "faq-3",

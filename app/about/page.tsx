@@ -1,10 +1,9 @@
 import React from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, Target, Compass, Award, ShieldCheck, Users, TrendingUp, Lightbulb, ArrowRight, CheckCircle2, UserCheck, MapPin } from "lucide-react";
 import { COMPANY_INFO } from "@/constants/companyData";
 import { CtaBanner } from "@/components/home/CtaBanner";
+import { PageHeader, Section, Dim, FactList } from "@/components/ui/kit";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -29,106 +28,86 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const years = COMPANY_INFO.timeline;
   return (
-    <div className="space-y-20 py-10">
-      {/* About Hero Section */}
-      <section className="relative text-center max-w-4xl mx-auto px-4 space-y-6">
-        <div className="inline-flex items-center space-x-2 text-xs font-bold text-cyan-400 uppercase tracking-widest bg-cyan-500/10 px-4 py-2 rounded-full border border-cyan-500/20">
-          <Sparkles className="w-4 h-4" />
-          <span>Our Story & Leadership</span>
-        </div>
+    <>
+      <PageHeader
+        crumbs={[{ name: "Home", href: "/" }, { name: "About" }]}
+        title="A small studio in Hadapsar, run by its founder"
+        lead={COMPANY_INFO.aboutLong}
+      />
 
-        <h1 className="text-4xl sm:text-6xl font-extrabold font-heading text-white tracking-tight">
-          Pioneering Digital Products That{" "}
-          <span className="gradient-text-blue-purple">Empower Growth.</span>
-        </h1>
-
-        <p className="text-slate-300 text-base sm:text-xl leading-relaxed">
-          {COMPANY_INFO.aboutLong}
-        </p>
-      </section>
-
-      {/* Leadership / Founder Profile */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="p-8 sm:p-12 rounded-3xl glass-panel border border-slate-800 shadow-2xl">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <div className="md:col-span-4 flex flex-col items-center text-center">
-              <div className="w-28 h-28 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-400 p-1 shadow-xl flex items-center justify-center">
-                <div className="w-full h-full bg-slate-900 rounded-[14px] flex items-center justify-center text-cyan-400">
-                  <UserCheck className="w-14 h-14" />
-                </div>
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="text-sm text-muted">{COMPANY_INFO.founderRole}</p>
+            <h2 className="h-section mt-2">{COMPANY_INFO.founder}</h2>
+            <p className="mt-2 text-ink-2">Pune, Maharashtra</p>
+          </div>
+          <div className="space-y-5 lg:col-span-7 lg:col-start-6">
+            <p className="lead">
+              Ajay runs every project himself, from the first call to the handover, with the designers and developers who build it.
+            </p>
+            <p className="text-ink-2">
+              There are no account managers in between. You talk to the people writing the code, and you get the code, the Figma files
+              and the accounts in your name at the end.
+            </p>
+            <dl className="grid grid-cols-2 border-t border-rule pt-2">
+              <div className="py-4 pr-4">
+                <dt className="text-sm text-muted">Registered as</dt>
+                <dd className="mt-1 text-ink">One Person Company, Govt. of India</dd>
               </div>
-              <h3 className="text-xl font-bold font-heading text-white mt-4">{COMPANY_INFO.founder}</h3>
-              <p className="text-xs text-cyan-400 font-semibold">{COMPANY_INFO.founderRole}</p>
-              <div className="flex items-center space-x-1 text-slate-400 text-xs mt-2">
-                <MapPin className="w-3.5 h-3.5 text-blue-400" />
-                <span>Pune, Maharashtra, India</span>
+              <div className="border-l border-rule py-4 pl-4">
+                <dt className="text-sm text-muted">Support hours</dt>
+                <dd className="mt-1 text-ink">{COMPANY_INFO.contact.hours}</dd>
               </div>
-            </div>
-
-            <div className="md:col-span-8 space-y-4">
-              <h4 className="text-lg font-bold font-heading text-white">Leadership Commitment</h4>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Under the technical direction of Ajay Arakh, Mitratech Services (OPC) Pvt Ltd is structured around engineering integrity, transparent client partnerships, and measurable performance standards. We eliminate unnecessary agency layers to deliver direct access to experienced developers and UI/UX designers.
-              </p>
-              <div className="grid grid-cols-2 gap-3 pt-2">
-                <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs">
-                  <span className="font-bold text-white block">Registered OPC Entity</span>
-                  <span className="text-slate-400 text-[11px]">Govt. of India Recognized</span>
-                </div>
-                <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs">
-                  <span className="font-bold text-white block">Direct Technical SLA</span>
-                  <span className="text-slate-400 text-[11px]">24/7 Dedicated Support</span>
-                </div>
-              </div>
-            </div>
+            </dl>
           </div>
         </div>
-      </section>
+      </Section>
 
-      {/* Mission, Vision & Values */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="text-center max-w-2xl mx-auto">
-          <h2 className="text-3xl font-bold font-heading text-white">Our Core Principles</h2>
-          <p className="text-slate-400 text-sm mt-2">Guided by technical excellence, transparent communication, and measurable client results.</p>
+      <Section tone="well">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <h2 className="h-section lg:col-span-4">How we work</h2>
+          <div className="lg:col-span-8">
+            <FactList items={COMPANY_INFO.values.map((v) => ({ term: v.title, detail: v.description }))} />
+          </div>
         </div>
+      </Section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {COMPANY_INFO.values.map((val, idx) => (
-            <div key={idx} className="p-6 rounded-2xl glass-panel border border-slate-800 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center font-bold">
-                <CheckCircle2 className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold font-heading text-white">{val.title}</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">{val.description}</p>
-            </div>
+      <Section>
+        <h2 className="h-section">Five years, year by year</h2>
+        <Dim
+          className="mt-14 hidden md:grid"
+          active={years.length - 1}
+          segments={years.map((y) => ({
+            tag: y.year,
+            body: (
+              <>
+                <p className="font-medium text-ink">{y.title}</p>
+                <p className="mt-1 text-sm text-ink-2">{y.description}</p>
+              </>
+            ),
+          }))}
+        />
+        <ol className="mt-10 border-t border-rule md:hidden">
+          {years.map((y) => (
+            <li key={y.year} className="grid grid-cols-[4rem_1fr] gap-4 border-b border-rule py-4">
+              <span className="figure text-sm text-ink-2">{y.year}</span>
+              <span>
+                <span className="block font-medium text-ink">{y.title}</span>
+                <span className="mt-1 block text-sm text-ink-2">{y.description}</span>
+              </span>
+            </li>
           ))}
-        </div>
-      </section>
-
-      {/* Company Evolution Timeline */}
-      <section className="max-w-5xl mx-auto px-4 space-y-12 bg-slate-950/40 py-16 rounded-3xl border border-slate-800/80">
-        <div className="text-center space-y-3">
-          <h2 className="text-3xl font-bold font-heading text-white">Our Journey</h2>
-          <p className="text-slate-400 text-sm">Key milestones in our evolution as an enterprise digital engineering studio.</p>
-        </div>
-
-        <div className="space-y-6">
-          {COMPANY_INFO.timeline.map((item, idx) => (
-            <div key={idx} className="flex items-start space-x-4 p-5 rounded-2xl glass-panel border border-slate-800">
-              <div className="px-3 py-1 rounded-lg bg-blue-600 text-white font-bold font-heading text-sm shrink-0">
-                {item.year}
-              </div>
-              <div>
-                <h4 className="text-base font-bold font-heading text-white">{item.title}</h4>
-                <p className="text-xs text-slate-400 mt-1">{item.description}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+        </ol>
+        <p className="mt-12 text-ink-2">
+          See what we offer on the <Link href="/services" className="link">services page</Link>, or try one of{" "}
+          <Link href="/products" className="link">our products</Link>.
+        </p>
+      </Section>
 
       <CtaBanner />
-    </div>
+    </>
   );
 }

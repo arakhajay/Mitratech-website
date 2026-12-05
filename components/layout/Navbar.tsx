@@ -1,354 +1,221 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import {
-  Menu,
-  X,
-  ChevronDown,
-  Palette,
-  Code2,
-  Cpu,
-  Share2,
-  PenTool,
-  Target,
-  ArrowRight,
-  Bot,
-  Search,
-  ExternalLink,
-} from "lucide-react";
+import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
+import { Wordmark } from "@/components/ui/kit";
 import { QuickConsultModal } from "@/components/ui/QuickConsultModal";
 import { SERVICES_DATA } from "@/constants/servicesData";
 import { PRODUCTS_DATA } from "@/constants/productsData";
+import { cn } from "@/lib/utils";
 
-const iconMap: Record<string, React.ReactNode> = {
-  Palette: <Palette className="w-5 h-5 text-cyan-400" />,
-  Code2: <Code2 className="w-5 h-5 text-blue-400" />,
-  Cpu: <Cpu className="w-5 h-5 text-purple-400" />,
-  Share2: <Share2 className="w-5 h-5 text-pink-400" />,
-  PenTool: <PenTool className="w-5 h-5 text-amber-400" />,
-  Target: <Target className="w-5 h-5 text-emerald-400" />,
-  Bot: <Bot className="w-5 h-5 text-cyan-400" />,
-  Search: <Search className="w-5 h-5 text-purple-400" />,
-};
+const navLinks = [
+  { name: "About", href: "/about" },
+  { name: "Services", href: "/services", menu: "services" as const },
+  { name: "Products", href: "/products", menu: "products" as const },
+  { name: "Pricing", href: "/pricing" },
+  { name: "FAQ", href: "/faq" },
+  { name: "Contact", href: "/contact" },
+];
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [activeDropdown, setActiveDropdown] = useState<"services" | "products" | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const pathname = usePathname();
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navLinks = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Services", href: "/services", hasDropdown: "services" },
-    { name: "Products", href: "/products", hasDropdown: "products" },
-    { name: "Pricing", href: "/pricing" },
-    { name: "FAQ", href: "/faq" },
-    { name: "Contact", href: "/contact" },
-  ];
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+    setActiveDropdown(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActiveDropdown(null);
+        setIsMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const open = (m: "services" | "products") => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setActiveDropdown(m);
+  };
+  const closeSoon = () => {
+    closeTimer.current = setTimeout(() => setActiveDropdown(null), 120);
+  };
+
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled
-            ? "glass-navbar py-3 shadow-lg shadow-black/40"
-            : "bg-transparent py-5"
-        }`}
+        className={cn(
+          "fixed inset-x-0 top-0 z-[300] bg-paper transition-colors duration-short",
+          isScrolled ? "border-b border-rule" : "border-b border-transparent"
+        )}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Brand Logo - Pure Vector SVG */}
-          <Link href="/" className="flex items-center group py-1" aria-label="MitraTech Home">
-            <Image
-              src="/logo.svg"
-              alt="Mitratech Services"
-              width={190}
-              height={44}
-              priority
-              className="h-10 w-auto object-contain transition-transform group-hover:scale-105"
-            />
-          </Link>
+        <div className="container-page flex h-16 items-center justify-between gap-6">
+          <Wordmark />
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-1">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
-
-              if (link.hasDropdown === "services") {
+          <nav aria-label="Main" className="hidden lg:block">
+            <ul className="flex items-center gap-1">
+              {navLinks.map((link) => {
+                const active = isActive(link.href);
+                const base = cn(
+                  "inline-flex h-10 items-center gap-1 rounded-control px-3 text-[0.9375rem] transition-colors duration-short",
+                  active ? "text-ink" : "text-ink-2 hover:text-ink hover:bg-paper-2"
+                );
+                if (!link.menu) {
+                  return (
+                    <li key={link.name}>
+                      <Link href={link.href} className={base} aria-current={active ? "page" : undefined}>
+                        <span className={cn(active && "underline decoration-accent decoration-2 underline-offset-[10px]")}>{link.name}</span>
+                      </Link>
+                    </li>
+                  );
+                }
+                const menuOpen = activeDropdown === link.menu;
                 return (
-                  <div
+                  <li
                     key={link.name}
                     className="relative"
-                    onMouseEnter={() => setActiveDropdown("services")}
-                    onMouseLeave={() => setActiveDropdown(null)}
+                    onMouseEnter={() => open(link.menu!)}
+                    onMouseLeave={closeSoon}
                   >
-                    <Link
-                      href="/services"
-                      className={`flex items-center space-x-1 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        pathname.startsWith("/services")
-                          ? "text-blue-400 bg-blue-500/10"
-                          : "text-slate-300 hover:text-white hover:bg-slate-800/50"
-                      }`}
-                    >
-                      <span>{link.name}</span>
-                      <ChevronDown
-                        className={`w-4 h-4 transition-transform duration-200 ${
-                          activeDropdown === "services" ? "rotate-180 text-blue-400" : ""
-                        }`}
-                      />
-                    </Link>
+                    <div className="flex items-center">
+                      <Link href={link.href} className={cn(base, "pr-1")} aria-current={active ? "page" : undefined}>
+                        <span className={cn(active && "underline decoration-accent decoration-2 underline-offset-[10px]")}>{link.name}</span>
+                      </Link>
+                      <button
+                        type="button"
+                        aria-expanded={menuOpen}
+                        aria-controls={`menu-${link.menu}`}
+                        aria-label={`Show ${link.name.toLowerCase()}`}
+                        onClick={() => (menuOpen ? setActiveDropdown(null) : open(link.menu!))}
+                        className="inline-flex h-10 w-7 items-center justify-center rounded-control text-muted hover:text-ink"
+                      >
+                        <ChevronDown className={cn("h-4 w-4 transition-transform duration-short", menuOpen && "rotate-180")} strokeWidth={1.5} />
+                      </button>
+                    </div>
 
-                    {/* Services Mega Menu Dropdown */}
-                    {activeDropdown === "services" && (
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 w-[680px] pt-3 animate-fadeIn">
-                        <div className="p-5 rounded-2xl glass-panel border border-slate-700/80 shadow-2xl grid grid-cols-2 gap-3">
-                          {SERVICES_DATA.map((service) => (
-                            <Link
-                              key={service.id}
-                              href={`/services/${service.slug}`}
-                              onClick={() => setActiveDropdown(null)}
-                              className="flex items-start space-x-3 p-3 rounded-xl hover:bg-slate-800/80 border border-transparent hover:border-slate-700 transition-all group"
-                            >
-                              <div className="p-2 rounded-lg bg-slate-900 border border-slate-800 group-hover:scale-110 transition-transform">
-                                {iconMap[service.iconName]}
-                              </div>
-                              <div className="flex-1 min-w-0">
-                                <div className="text-xs font-bold text-white group-hover:text-blue-400 transition-colors flex items-center justify-between">
-                                  <span className="truncate">{service.title}</span>
-                                  <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-blue-400 shrink-0" />
-                                </div>
-                                <p className="text-[11px] text-slate-400 line-clamp-2 mt-0.5">
-                                  {service.shortDescription}
-                                </p>
-                              </div>
-                            </Link>
-                          ))}
+                    {menuOpen && (
+                      <div id={`menu-${link.menu}`} className="absolute left-0 top-full z-[100] pt-2">
+                        <div className="rise w-[34rem] rounded-panel border border-rule bg-paper p-2 shadow-[0_8px_24px_oklch(20%_0.02_265/0.08)]">
+                          {link.menu === "services" ? (
+                            <ul className="grid grid-cols-2">
+                              {SERVICES_DATA.map((s) => (
+                                <li key={s.id}>
+                                  <Link href={`/services/${s.slug}`} className="block rounded-control px-3 py-3 transition-colors duration-short hover:bg-paper-2">
+                                    <span className="block text-[0.9375rem] font-medium text-ink">{s.title}</span>
+                                    <span className="mt-1 block text-sm text-muted">From {s.pricingStarting}</span>
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <ul>
+                              {PRODUCTS_DATA.map((p) => (
+                                <li key={p.id} className="flex items-start justify-between gap-4 rounded-control px-3 py-3 transition-colors duration-short hover:bg-paper-2">
+                                  <Link href={`/products/${p.slug}`} className="min-w-0">
+                                    <span className="block text-[0.9375rem] font-medium text-ink">{p.name}</span>
+                                    <span className="mt-1 block text-sm text-ink-2">{p.badge}</span>
+                                  </Link>
+                                  <a
+                                    href={p.externalUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex shrink-0 items-center gap-1 text-sm text-muted hover:text-ink"
+                                  >
+                                    Open app <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
                         </div>
                       </div>
                     )}
-                  </div>
+                  </li>
                 );
-              }
-
-              if (link.hasDropdown === "products") {
-                return (
-                  <div
-                    key={link.name}
-                    className="relative"
-                    onMouseEnter={() => setActiveDropdown("products")}
-                    onMouseLeave={() => setActiveDropdown(null)}
-                  >
-                    <Link
-                      href="/products"
-                      className={`flex items-center space-x-1 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        pathname.startsWith("/products")
-                          ? "text-blue-400 bg-blue-500/10"
-                          : "text-slate-300 hover:text-white hover:bg-slate-800/50"
-                      }`}
-                    >
-                      <span>{link.name}</span>
-                      <span className="px-1.5 py-0.2 text-[9px] font-bold bg-cyan-500/20 text-cyan-400 rounded-full border border-cyan-500/30">
-                        NEW
-                      </span>
-                      <ChevronDown
-                        className={`w-4 h-4 transition-transform duration-200 ${
-                          activeDropdown === "products" ? "rotate-180 text-blue-400" : ""
-                        }`}
-                      />
-                    </Link>
-
-                    {/* Products Mega Menu Dropdown */}
-                    {activeDropdown === "products" && (
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 w-[540px] pt-3 animate-fadeIn">
-                        <div className="p-4 rounded-2xl glass-panel border border-slate-700/80 shadow-2xl space-y-3">
-                          <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-2">
-                            Proprietary SaaS Solutions
-                          </div>
-
-                          <div className="space-y-2">
-                            {PRODUCTS_DATA.map((product) => (
-                              <div
-                                key={product.id}
-                                className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-blue-500/50 transition-all flex items-center justify-between group"
-                              >
-                                <Link
-                                  href={`/products/${product.slug}`}
-                                  onClick={() => setActiveDropdown(null)}
-                                  className="flex items-start space-x-3 flex-1"
-                                >
-                                  <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-cyan-400 group-hover:scale-105 transition-transform">
-                                    {iconMap[product.iconName]}
-                                  </div>
-                                  <div>
-                                    <div className="flex items-center space-x-2">
-                                      <span className="text-sm font-bold text-white group-hover:text-blue-400 transition-colors">
-                                        {product.name}
-                                      </span>
-                                      <span className="px-2 py-0.5 rounded-full bg-blue-500/10 text-[10px] font-semibold text-cyan-300 border border-blue-500/20">
-                                        {product.badge}
-                                      </span>
-                                    </div>
-                                    <p className="text-xs text-slate-400 line-clamp-1 mt-0.5">
-                                      {product.shortDescription}
-                                    </p>
-                                  </div>
-                                </Link>
-
-                                <a
-                                  href={product.externalUrl}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="p-2 rounded-lg bg-slate-800 hover:bg-blue-600 text-slate-300 hover:text-white transition-colors shrink-0 ml-3"
-                                  title={`Visit ${product.name} Official Website`}
-                                >
-                                  <ExternalLink className="w-4 h-4" />
-                                </a>
-                              </div>
-                            ))}
-                          </div>
-
-                          <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between px-2">
-                            <Link
-                              href="/products"
-                              onClick={() => setActiveDropdown(null)}
-                              className="text-xs font-semibold text-cyan-400 hover:text-blue-400 flex items-center space-x-1 transition-colors"
-                            >
-                              <span>Explore All SaaS Products</span>
-                              <ArrowRight className="w-3.5 h-3.5" />
-                            </Link>
-
-                            <span className="text-[10px] text-slate-500">Mitratech Services (OPC) Pvt Ltd</span>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              }
-
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    isActive
-                      ? "text-blue-400 bg-blue-500/10"
-                      : "text-slate-300 hover:text-white hover:bg-slate-800/50"
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
+              })}
+            </ul>
           </nav>
 
-          {/* CTA & Mobile Toggle */}
-          <div className="flex items-center space-x-3">
-            <Link
-              href="/contact"
-              className="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white text-xs font-semibold shadow-lg shadow-blue-500/20 transition-all transform hover:scale-105 active:scale-95"
-            >
-              Get Free Quote
-            </Link>
-
+          <div className="flex items-center gap-2">
+            <button type="button" onClick={() => setIsModalOpen(true)} className="btn btn-quiet btn-sm hidden sm:inline-flex">
+              Get a quote
+            </button>
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-300 hover:text-white"
-              aria-label="Toggle Navigation Menu"
+              type="button"
+              onClick={() => setIsMobileMenuOpen((v) => !v)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-rule-strong text-ink lg:hidden"
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-menu"
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isMobileMenuOpen ? <X className="h-5 w-5" strokeWidth={1.5} /> : <Menu className="h-5 w-5" strokeWidth={1.5} />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Navigation Drawer */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden glass-panel border-b border-slate-800 px-4 py-6 mt-3 max-h-[85vh] overflow-y-auto animate-fadeIn">
-            <div className="flex flex-col space-y-2">
-              {navLinks.map((link) => (
-                <div key={link.name}>
-                  <Link
-                    href={link.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:text-white hover:bg-slate-800"
-                  >
-                    {link.name}
-                  </Link>
-
-                  {link.hasDropdown === "services" && (
-                    <div className="pl-4 pr-2 py-1 space-y-1">
-                      {SERVICES_DATA.map((srv) => (
-                        <Link
-                          key={srv.id}
-                          href={`/services/${srv.slug}`}
-                          onClick={() => setIsMobileMenuOpen(false)}
-                          className="flex items-center space-x-2 py-2 px-3 rounded-lg text-xs text-slate-400 hover:text-cyan-400 hover:bg-slate-800/50"
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                          <span>{srv.title}</span>
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-
-                  {link.hasDropdown === "products" && (
-                    <div className="pl-4 pr-2 py-1 space-y-1.5">
-                      {PRODUCTS_DATA.map((prod) => (
-                        <div key={prod.id} className="flex items-center justify-between py-1.5 px-3 rounded-lg bg-slate-900/50">
-                          <Link
-                            href={`/products/${prod.slug}`}
-                            onClick={() => setIsMobileMenuOpen(false)}
-                            className="text-xs text-cyan-300 font-semibold hover:underline"
-                          >
-                            {prod.name}
-                          </Link>
-                          <a
-                            href={prod.externalUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="text-[10px] text-slate-400 flex items-center space-x-1 hover:text-white"
-                          >
-                            <span>Launch</span>
-                            <ExternalLink className="w-3 h-3" />
-                          </a>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-
-              <div className="pt-4 border-t border-slate-800">
-                <Link
-                  href="/contact"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="block text-center w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold text-sm shadow-md"
-                >
-                  Get Free Consultation
-                </Link>
-              </div>
-            </div>
+          <div id="mobile-menu" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-rule bg-paper lg:hidden">
+            <nav aria-label="Mobile" className="container-page py-4">
+              <ul>
+                <li>
+                  <Link href="/" className="flex min-h-12 items-center border-b border-rule text-lg text-ink">Home</Link>
+                </li>
+                {navLinks.map((link) => (
+                  <li key={link.name} className="border-b border-rule">
+                    <Link href={link.href} className="flex min-h-12 items-center text-lg text-ink" aria-current={isActive(link.href) ? "page" : undefined}>
+                      {link.name}
+                    </Link>
+                    {link.menu === "services" && (
+                      <ul className="pb-3">
+                        {SERVICES_DATA.map((s) => (
+                          <li key={s.id}>
+                            <Link href={`/services/${s.slug}`} className="flex min-h-10 items-center pl-4 text-ink-2">{s.title}</Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {link.menu === "products" && (
+                      <ul className="pb-3">
+                        {PRODUCTS_DATA.map((p) => (
+                          <li key={p.id} className="flex min-h-10 items-center justify-between pl-4">
+                            <Link href={`/products/${p.slug}`} className="text-ink-2">{p.name}</Link>
+                            <a href={p.externalUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm text-muted">
+                              Open app <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <button type="button" onClick={() => { setIsMobileMenuOpen(false); setIsModalOpen(true); }} className="btn btn-quiet mt-6 w-full">
+                Get a quote
+              </button>
+            </nav>
           </div>
         )}
       </header>
 
-      {/* Quick Consultation Modal */}
       <QuickConsultModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </>
   );

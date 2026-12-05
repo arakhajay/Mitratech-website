@@ -1,88 +1,42 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { ChevronDown, HelpCircle, ArrowRight } from "lucide-react";
+import { Plus } from "lucide-react";
+import { Section } from "@/components/ui/kit";
 import { FAQ_ITEMS } from "@/constants/faqData";
 import { getFAQSchema } from "@/lib/jsonld";
 
-export function FaqPreview() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+export function FaqList({ items }: { items: { id: string; question: string; answer: string }[] }) {
+  return (
+    <div className="border-t border-rule-strong">
+      {items.map((faq, i) => (
+        <details key={faq.id} className="group border-b border-rule-strong" open={i === 0}>
+          <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium text-ink [&::-webkit-details-marker]:hidden">
+            <span>{faq.question}</span>
+            <Plus className="h-5 w-5 shrink-0 text-muted transition-transform duration-short group-open:rotate-45" strokeWidth={1.5} />
+          </summary>
+          <p className="max-w-[65ch] pb-6 text-ink-2">{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
 
+export function FaqPreview() {
   const previewFaqs = FAQ_ITEMS.slice(0, 5);
   const faqSchema = getFAQSchema(previewFaqs);
 
-  const toggle = (idx: number) => {
-    setOpenIndex(openIndex === idx ? null : idx);
-  };
-
   return (
-    <section className="py-20 bg-slate-950/60 relative">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Header */}
-        <div className="text-center space-y-4">
-          <div className="inline-flex items-center space-x-2 text-xs font-bold text-cyan-400 uppercase tracking-widest bg-cyan-500/10 px-3.5 py-1.5 rounded-full border border-cyan-500/20">
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>Got Questions?</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-5xl font-extrabold font-heading text-white tracking-tight">
-            Frequently Asked <span className="gradient-text-cyan-blue">Questions.</span>
-          </h2>
+    <Section id="faq">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <div className="grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <h2 className="h-section">Questions people ask first</h2>
+          <Link href="/faq" className="link mt-6 inline-block">All questions</Link>
         </div>
-
-        {/* Accordion List - Always rendered in DOM for SEO crawlers */}
-        <div className="space-y-4">
-          {previewFaqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={faq.id}
-                className="rounded-2xl glass-panel border border-slate-800 overflow-hidden transition-colors"
-              >
-                <button
-                  onClick={() => toggle(idx)}
-                  aria-expanded={isOpen}
-                  className="w-full p-6 text-left flex items-center justify-between space-x-4 focus:outline-none"
-                >
-                  <span className="text-base sm:text-lg font-bold font-heading text-white hover:text-blue-400 transition-colors">
-                    {faq.question}
-                  </span>
-                  <ChevronDown
-                    className={`w-5 h-5 text-cyan-400 shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-
-                {/* Always present in HTML DOM, styled with CSS for visibility */}
-                <div
-                  className={`px-6 pb-6 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/80 pt-4 ${
-                    isOpen ? "block" : "hidden"
-                  }`}
-                >
-                  {faq.answer}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* View All FAQs link */}
-        <div className="text-center pt-4">
-          <Link
-            href="/faq"
-            className="inline-flex items-center space-x-2 text-xs font-bold text-cyan-400 hover:text-blue-400 transition-colors"
-          >
-            <span>View All Frequently Asked Questions</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+        <div className="lg:col-span-8">
+          <FaqList items={previewFaqs} />
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

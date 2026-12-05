@@ -1,12 +1,11 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, Calendar, User, Tag, Sparkles } from "lucide-react";
 import { BLOG_POSTS } from "@/constants/blogData";
 import { getArticleSchema, getBreadcrumbSchema } from "@/lib/jsonld";
 import { CtaBanner } from "@/components/home/CtaBanner";
-import { ArrowRight, Bot, Code2, Search, Zap } from "lucide-react";
+import { Markdown } from "@/lib/markdown";
+import { formatDate } from "@/lib/utils";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -64,128 +63,82 @@ export default async function BlogPostPage({ params }: Props) {
     { name: "Blog", url: "https://www.mitratechservices.in/blog" },
     { name: post.title, url: `https://www.mitratechservices.in/blog/${post.slug}` },
   ]);
+  const more = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
-    <div className="space-y-12 py-10">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      <article className="max-w-4xl mx-auto px-4 space-y-8">
-        <Link
-          href="/blog"
-          className="inline-flex items-center space-x-2 text-xs font-semibold text-slate-400 hover:text-cyan-400 transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to Articles</span>
-        </Link>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
 
-        <div className="space-y-4">
-          <span className="inline-block px-3 py-1 rounded-full bg-blue-600/20 text-cyan-300 text-xs font-bold border border-blue-500/30">
-            {post.category}
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold font-heading text-white leading-tight">
-            {post.title}
-          </h1>
-
-          <div className="flex items-center space-x-6 text-xs text-slate-400 pt-2 border-t border-slate-800">
-            <div className="flex items-center space-x-2">
-              <div className="relative w-8 h-8 rounded-full overflow-hidden">
-                <Image src={post.author.avatar} alt={post.author.name} fill className="object-cover" />
+      <article>
+        <header className="border-b border-rule">
+          <div className="container-page pb-12 pt-12 md:pb-16 md:pt-20">
+            <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted">
+              <Link href="/blog" className="link-quiet text-ink-2">Blog</Link>
+              <span aria-hidden="true"> / </span>
+              <span>{post.category}</span>
+            </nav>
+            <h1 className="max-w-[24ch] text-[clamp(2rem,3vw+1rem,3.5rem)] leading-[1.06] tracking-[-0.025em]">{post.title}</h1>
+            <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4 text-[0.9375rem]">
+              <div>
+                <dt className="text-sm text-muted">Written by</dt>
+                <dd className="mt-1 text-ink">{post.author.name}, {post.author.role.replace(", MitraTech", "")}</dd>
               </div>
               <div>
-                <div className="text-white font-semibold">{post.author.name}</div>
-                <div className="text-[10px] text-slate-500">{post.author.role}</div>
+                <dt className="text-sm text-muted">Published</dt>
+                <dd className="mt-1 text-ink"><time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time></dd>
+              </div>
+              <div>
+                <dt className="text-sm text-muted">Reading time</dt>
+                <dd className="mt-1 text-ink">{post.readTime}</dd>
+              </div>
+            </dl>
+          </div>
+        </header>
+
+        <div className="container-page grid gap-12 py-16 lg:grid-cols-12">
+          <div className="prose-page lg:col-span-8">
+            <Markdown source={post.content} />
+          </div>
+          <aside className="lg:col-span-3 lg:col-start-10">
+            <div className="lg:sticky lg:top-24 space-y-8">
+              <div>
+                <h2 className="text-sm font-normal text-muted">Tags</h2>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {post.tags.map((tag) => (
+                    <li key={tag} className="rounded-[6px] border border-rule px-2 py-1 text-sm text-ink-2">{tag}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="border-t border-rule pt-6">
+                <p className="text-ink">Want this built for you?</p>
+                <ul className="mt-3 space-y-2">
+                  <li><Link href="/services" className="link">Our services</Link></li>
+                  <li><Link href="/products" className="link">Zivox Agent and LeadSpark</Link></li>
+                </ul>
               </div>
             </div>
-
-            <div className="flex items-center space-x-1">
-              <Calendar className="w-3.5 h-3.5 text-cyan-400" />
-              <span>{post.publishedAt}</span>
-            </div>
-
-            <div className="flex items-center space-x-1">
-              <Clock className="w-3.5 h-3.5 text-purple-400" />
-              <span>{post.readTime}</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="relative w-full h-[380px] sm:h-[450px] rounded-3xl overflow-hidden border border-slate-800">
-          <Image src={post.coverImage} alt={post.title} fill className="object-cover" />
-        </div>
-
-        {/* Post Content */}
-        <div className="prose prose-invert prose-blue max-w-none text-slate-300 space-y-6 text-sm sm:text-base leading-relaxed">
-          {post.content.split("\n\n").map((paragraph, idx) => (
-            <p key={idx}>{paragraph}</p>
-          ))}
-        </div>
-
-        {/* Hub-and-Spoke: Recommended Solutions Box */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-blue-500/30 space-y-4 not-prose">
-          <div className="flex items-center space-x-2 text-xs font-bold text-cyan-400 uppercase tracking-wider">
-            <Sparkles className="w-4 h-4" />
-            <span>Ready to Implement These Solutions?</span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <Link
-              href="/services"
-              className="p-4 rounded-xl glass-panel border border-slate-800 hover:border-blue-500/50 transition-all flex items-start space-x-3 group"
-            >
-              <div className="p-2.5 rounded-lg bg-slate-950 text-cyan-400">
-                <Code2 className="w-5 h-5" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="text-xs font-bold text-white group-hover:text-blue-400 transition-colors flex items-center justify-between">
-                  <span>Explore Engineering Services</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-blue-400" />
-                </div>
-                <p className="text-[11px] text-slate-400 mt-1">
-                  Full-stack Next.js web applications, UI/UX, and growth campaigns.
-                </p>
-              </div>
-            </Link>
-
-            <Link
-              href="/products"
-              className="p-4 rounded-xl glass-panel border border-slate-800 hover:border-purple-500/50 transition-all flex items-start space-x-3 group"
-            >
-              <div className="p-2.5 rounded-lg bg-slate-950 text-purple-400">
-                <Bot className="w-5 h-5" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="text-xs font-bold text-white group-hover:text-purple-400 transition-colors flex items-center justify-between">
-                  <span>Explore Proprietary SaaS</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-purple-400" />
-                </div>
-                <p className="text-[11px] text-slate-400 mt-1">
-                  Zivox Agent AI customer support & LeadSpark B2B scraping tools.
-                </p>
-              </div>
-            </Link>
-          </div>
-        </div>
-
-        {/* Tags */}
-        <div className="pt-6 border-t border-slate-800 flex items-center space-x-2">
-          <Tag className="w-4 h-4 text-cyan-400" />
-          <div className="flex flex-wrap gap-2">
-            {post.tags.map((tag, i) => (
-              <span key={i} className="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-400">
-                #{tag}
-              </span>
-            ))}
-          </div>
+          </aside>
         </div>
       </article>
 
+      <section className="border-t border-rule bg-paper-2 py-16">
+        <div className="container-page">
+          <h2 className="h-card">More from the blog</h2>
+          <ul className="mt-6 border-t border-rule">
+            {more.map((p) => (
+              <li key={p.slug} className="border-b border-rule">
+                <Link href={`/blog/${p.slug}`} className="flex flex-col gap-1 py-5 md:flex-row md:items-baseline md:justify-between md:gap-8">
+                  <span className="text-lg text-ink hover:text-accent-deep">{p.title}</span>
+                  <span className="shrink-0 text-sm text-muted">{p.readTime}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <CtaBanner />
-    </div>
+    </>
   );
 }

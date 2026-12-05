@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { X, Send, CheckCircle2, Sparkles, AlertCircle } from "lucide-react";
+import { X } from "lucide-react";
+import { COMPANY_INFO } from "@/constants/companyData";
 
 const formSchema = z.object({
   fullName: z.string().min(2, "Name must be at least 2 characters."),
@@ -27,6 +28,7 @@ export function QuickConsultModal({ isOpen, onClose, defaultService }: QuickCons
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   const {
     register,
@@ -35,178 +37,134 @@ export function QuickConsultModal({ isOpen, onClose, defaultService }: QuickCons
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      service: defaultService || "Website Development",
-    },
+    defaultValues: { service: defaultService || "Website Development" },
   });
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prev = document.activeElement as HTMLElement | null;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    dialogRef.current?.querySelector<HTMLElement>("input, button")?.focus();
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+      prev?.focus();
+    };
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   const onSubmit = async (data: FormValues) => {
     setIsSubmitting(true);
     setErrorMessage(null);
-
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-
       const json = await res.json();
-
       if (res.ok && json.success) {
         setIsSuccess(true);
         reset();
       } else {
-        setErrorMessage(json.error || "Failed to deliver inquiry. Please try again.");
+        setErrorMessage(json.error || "The enquiry did not go through. Please try again, or call us.");
       }
     } catch (err) {
       console.error(err);
-      setErrorMessage("Network error. Please try again.");
+      setErrorMessage("No connection. Please try again, or call us.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md transition-all duration-300 animate-fadeIn">
-      <div className="relative w-full max-w-xl p-6 sm:p-8 rounded-2xl glass-panel border border-blue-500/30 shadow-2xl overflow-hidden">
-        {/* Glowing Background Orbs */}
-        <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-blue-600/20 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-48 h-48 rounded-full bg-purple-600/20 blur-3xl pointer-events-none" />
+  const close = () => {
+    setIsSuccess(false);
+    onClose();
+  };
 
-        {/* Close Button */}
+  return (
+    <div className="fixed inset-0 z-[400] flex items-end justify-center p-0 sm:items-center sm:p-6">
+      <div className="absolute inset-0 bg-[oklch(21%_0.022_265/0.45)]" onClick={close} aria-hidden="true" />
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="consult-title"
+        className="rise relative max-h-[92dvh] w-full max-w-xl overflow-y-auto rounded-t-panel border border-rule bg-paper p-6 sm:rounded-panel sm:p-8"
+      >
         <button
-          onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800/60 transition-colors"
-          aria-label="Close Modal"
+          type="button"
+          onClick={close}
+          className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-control text-muted transition-colors duration-short hover:bg-paper-2 hover:text-ink"
+          aria-label="Close"
         >
-          <X className="w-5 h-5" />
+          <X className="h-5 w-5" strokeWidth={1.5} />
         </button>
 
         {isSuccess ? (
-          <div className="py-12 text-center space-y-4">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 mb-2">
-              <CheckCircle2 className="w-10 h-10 animate-bounce" />
-            </div>
-            <h3 className="text-2xl font-bold text-white font-heading">Inquiry Delivered!</h3>
-            <p className="text-slate-300 max-w-md mx-auto text-sm">
-              Your message has been sent to <span className="text-cyan-400 font-semibold">support@mitratechservices.in</span>. A Senior Solutions Architect will contact you within 24 hours.
+          <div className="py-8" role="status">
+            <h2 id="consult-title" className="h-card">Enquiry sent</h2>
+            <p className="mt-3 text-ink-2">
+              It went to {COMPANY_INFO.contact.email}. Ajay or the team will reply within 24 hours, Monday to Saturday.
             </p>
-            <button
-              onClick={onClose}
-              className="mt-4 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all"
-            >
+            <button type="button" onClick={close} className="btn mt-8">
               Done
             </button>
           </div>
         ) : (
-          <div>
-            <div className="flex items-center space-x-2 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-1">
-              <Sparkles className="w-4 h-4" />
-              <span>Mitratech Services (OPC) Pvt Ltd</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white font-heading mb-2">
-              Get Free Project Consultation
-            </h2>
-            <p className="text-slate-400 text-sm mb-6">
-              Fill in your requirements below. Inquiries are sent directly to <span className="text-cyan-400 font-semibold">support@mitratechservices.in</span>.
-            </p>
+          <>
+            <h2 id="consult-title" className="h-card pr-10">Tell us about the project</h2>
+            <p className="mt-2 text-ink-2">The enquiry goes to {COMPANY_INFO.contact.email}. We reply within 24 hours.</p>
 
             {errorMessage && (
-              <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center space-x-2 text-red-400 text-xs font-medium mb-4">
-                <AlertCircle className="w-4 h-4 shrink-0" />
-                <span>{errorMessage}</span>
-              </div>
+              <p role="alert" className="mt-5 rounded-control border border-error px-4 py-3 text-sm text-error">
+                {errorMessage}
+              </p>
             )}
 
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Full Name *</label>
-                  <input
-                    {...register("fullName")}
-                    type="text"
-                    placeholder="John Doe"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 text-sm transition-colors"
-                  />
-                  {errors.fullName && <p className="text-red-400 text-xs mt-1">{errors.fullName.message}</p>}
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Email Address *</label>
-                  <input
-                    {...register("email")}
-                    type="email"
-                    placeholder="john@company.com"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 text-sm transition-colors"
-                  />
-                  {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email.message}</p>}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Phone Number *</label>
-                  <input
-                    {...register("phone")}
-                    type="tel"
-                    placeholder="+91 98765 43210"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 text-sm transition-colors"
-                  />
-                  {errors.phone && <p className="text-red-400 text-xs mt-1">{errors.phone.message}</p>}
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Required Service *</label>
-                  <select
-                    {...register("service")}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500 text-sm transition-colors"
-                  >
-                    <option value="Website Design">Website Design & UI/UX</option>
-                    <option value="Website Development">Website Development (Next.js / WordPress)</option>
-                    <option value="Web Application Development">Web Application (SaaS / AI / Dashboard)</option>
-                    <option value="Social Media Marketing">Social Media Marketing & Reels</option>
-                    <option value="Creative Graphic Design">Creative Graphic Design & Branding</option>
-                    <option value="Google Ads">Google Ads (PPC Campaigns)</option>
-                  </select>
-                </div>
-              </div>
-
+            <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 grid gap-x-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Project Details *</label>
-                <textarea
-                  {...register("message")}
-                  rows={3}
-                  placeholder="Tell us briefly about your goals, key features, or vision..."
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 text-sm transition-colors"
-                />
-                {errors.message && <p className="text-red-400 text-xs mt-1">{errors.message.message}</p>}
+                <label htmlFor="qc-name" className="field-label">Name</label>
+                <input id="qc-name" {...register("fullName")} type="text" autoComplete="name" className="field" aria-invalid={!!errors.fullName} />
+                <p className="field-error">{errors.fullName?.message}</p>
               </div>
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-semibold text-sm shadow-lg shadow-blue-500/25 flex items-center justify-center space-x-2 transition-all transform active:scale-95 disabled:opacity-50"
-              >
-                {isSubmitting ? (
-                  <span className="flex items-center space-x-2">
-                    <svg className="w-5 h-5 animate-spin text-white" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
-                    </svg>
-                    <span>Sending Inquiry...</span>
-                  </span>
-                ) : (
-                  <>
-                    <span>Submit Inquiry</span>
-                    <Send className="w-4 h-4" />
-                  </>
-                )}
-              </button>
+              <div>
+                <label htmlFor="qc-email" className="field-label">Email</label>
+                <input id="qc-email" {...register("email")} type="email" autoComplete="email" inputMode="email" className="field" aria-invalid={!!errors.email} />
+                <p className="field-error">{errors.email?.message}</p>
+              </div>
+              <div>
+                <label htmlFor="qc-phone" className="field-label">Phone</label>
+                <input id="qc-phone" {...register("phone")} type="tel" autoComplete="tel" inputMode="tel" placeholder="+91" className="field" aria-invalid={!!errors.phone} />
+                <p className="field-error">{errors.phone?.message}</p>
+              </div>
+              <div>
+                <label htmlFor="qc-service" className="field-label">Service</label>
+                <select id="qc-service" {...register("service")} className="field">
+                  <option value="Website Design">Website design</option>
+                  <option value="Website Development">Website development</option>
+                  <option value="Web Application Development">Web application or SaaS</option>
+                  <option value="Social Media Marketing">Social media marketing</option>
+                  <option value="Creative Graphic Design">Graphic design and branding</option>
+                  <option value="Google Ads">Google Ads</option>
+                </select>
+                <p className="field-error" />
+              </div>
+              <div className="sm:col-span-2">
+                <label htmlFor="qc-message" className="field-label">What do you need built?</label>
+                <textarea id="qc-message" {...register("message")} rows={4} className="field resize-y" aria-invalid={!!errors.message} />
+                <p className="field-error">{errors.message?.message}</p>
+              </div>
+              <div className="sm:col-span-2 mt-2">
+                <button type="submit" disabled={isSubmitting} aria-busy={isSubmitting} className="btn btn-accent w-full sm:w-auto">
+                  {isSubmitting ? "Sending…" : "Send enquiry"}
+                </button>
+              </div>
             </form>
-          </div>
+          </>
         )}
       </div>
     </div>

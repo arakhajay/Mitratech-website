@@ -4,10 +4,10 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: "post-zivox",
     slug: "how-to-automate-customer-support-with-ai-chatbots-zivox-agent",
-    title: "How to Automate 85% of Customer Support with AI Chatbots: The Zivox Agent Blueprint",
+    title: "How to Automate Customer Support with a Cited AI Chatbot: The Zivox Agent Blueprint",
     excerpt: "Learn how modern businesses replace slow ticket queues and static contact forms with Truth-First RAG AI agents trained on documents, Notion, and website URLs in under 2 minutes.",
     content: `
-# How to Automate 85% of Customer Support with AI Chatbots: The Zivox Agent Blueprint
+# How to Automate Customer Support with a Cited AI Chatbot: The Zivox Agent Blueprint
 
 In 2026, customer expectations for instant support are higher than ever. Studies show that over **70% of website visitors abandon a purchasing journey if their pre-sales questions aren't answered within 60 seconds**.
 

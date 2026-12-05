@@ -6,9 +6,9 @@ export const SERVICES_DATA: ServiceItem[] = [
     slug: "website-design",
     title: "Website Design",
     shortDescription:
-      "Crafting stunning, human-centric UI/UX design systems, landing pages, corporate websites, and e-commerce layouts that captivate users and boost conversion rates.",
+      "UI and UX design for landing pages, company websites and online stores, delivered as Figma files and a design system.",
     fullDescription:
-      "Our website design team creates bespoke visual experiences tailored to your brand identity. We blend high-end visual aesthetics, modern typography, glassmorphism accents, and intuitive user flows to ensure your website stands out from the competition.",
+      "We design each site from scratch around your brand: the type, the colours, the layout of every page, and the path a visitor takes to contact you. You get Figma files, a clickable prototype and a design system your developers can build from.",
     iconName: "Palette",
     heroImage:
       "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=1200&q=80",
@@ -80,9 +80,9 @@ export const SERVICES_DATA: ServiceItem[] = [
     slug: "website-development",
     title: "Website Development",
     shortDescription:
-      "Engineered for extreme speed and scalability. Building modern websites using Next.js 15, React 19, TypeScript, Headless CMS, WordPress, and Shopify.",
+      "Fast websites built in Next.js 15, React 19 and TypeScript, or on WordPress and Shopify, with a CMS your team can edit.",
     fullDescription:
-      "We build production-ready, lightning-fast websites engineered with modern frontend frameworks, optimized backend architecture, and seamless CMS integrations. Experience sub-second load times and 95+ Google Lighthouse scores.",
+      "We build the site your design describes, on Next.js or the platform you already use, connected to a CMS so your team can change content without us. We aim for a Lighthouse score of 95 or more on every page.",
     iconName: "Code2",
     heroImage:
       "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80",
@@ -156,9 +156,9 @@ export const SERVICES_DATA: ServiceItem[] = [
     slug: "web-application-development",
     title: "Web Application Development",
     shortDescription:
-      "Enterprise-grade custom web apps, SaaS platforms, internal tools, CRM/ERP dashboards, and AI-powered web applications built to scale.",
+      "Custom web apps, SaaS platforms, internal tools, CRM and ERP dashboards, and apps that use AI models.",
     fullDescription:
-      "We design and build robust web applications that solve complex business challenges. From multi-tenant SaaS products and executive dashboards to custom internal workflow tools and AI app integrations, our team delivers resilient software architectures.",
+      "We design and build web applications end to end: multi-tenant SaaS products, dashboards for your team, internal workflow tools and AI features. It is the same stack we run Zivox Agent and LeadSpark on.",
     iconName: "Cpu",
     heroImage:
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
@@ -232,9 +232,9 @@ export const SERVICES_DATA: ServiceItem[] = [
     slug: "social-media-marketing",
     title: "Social Media Marketing",
     shortDescription:
-      "Data-driven social media management, creative content strategy, high-engaging Instagram Reels, LinkedIn brand building, and paid campaign execution.",
+      "Social media management: a content plan, Instagram Reels, LinkedIn posts and paid campaigns, reported monthly.",
     fullDescription:
-      "Turn your social channels into predictable customer acquisition engines. We combine creative storytelling, trending Reel production, custom graphic design, content calendars, and targeted paid ads to grow your brand authority and audience engagement.",
+      "We plan a monthly content calendar, produce Reels and graphics, post on schedule and run paid ads aimed at the customers you want. Each month you get a report of what was posted, what it cost and what came back.",
     iconName: "Share2",
     heroImage:
       "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80",
@@ -306,9 +306,9 @@ export const SERVICES_DATA: ServiceItem[] = [
     slug: "creative-graphic-design",
     title: "Creative Graphic Design",
     shortDescription:
-      "Transforming brand identities with iconic logos, comprehensive brand design systems, social media assets, marketing brochures, flyers, and business cards.",
+      "Logos, brand guidelines, social media kits, brochures, flyers and business cards.",
     fullDescription:
-      "A strong brand identity creates instant trust. Our creative studio designs memorable logos, visual style guides, social media marketing kits, print collateral, and packaging designs that leave a lasting impression on your customers.",
+      "We design your logo and the rules around it, then apply them everywhere you show up: social media templates, print collateral and packaging. You get every file in editable and print-ready formats.",
     iconName: "PenTool",
     heroImage:
       "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1200&q=80",
@@ -380,9 +380,9 @@ export const SERVICES_DATA: ServiceItem[] = [
     slug: "google-ads",
     title: "Google Ads (PPC)",
     shortDescription:
-      "Maximize ROI with precision-targeted Google Search Ads, Display Campaigns, Remarketing, PPC Lead Generation, and Conversion Tracking.",
+      "Google Search, Display and remarketing campaigns, with conversion tracking set up before we spend a rupee.",
     fullDescription:
-      "Capture high-intent buyers exactly when they are searching for your products or services. Our certified Google Ads managers optimize keywords, write high-converting ad copy, build dedicated landing pages, and continuously refine bids to lower your CPA.",
+      "We set up conversion tracking first, then build campaigns around the searches your buyers make: keywords, ad copy and a landing page for each. Every week we prune keywords and adjust bids to bring the cost per lead down.",
     iconName: "Target",
     heroImage:
       "https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1200&q=80",

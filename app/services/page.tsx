@@ -1,9 +1,9 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Sparkles, Palette, Code2, Cpu, Share2, PenTool, Target, ArrowRight, CheckCircle2 } from "lucide-react";
 import { SERVICES_DATA } from "@/constants/servicesData";
 import { CtaBanner } from "@/components/home/CtaBanner";
+import { PageHeader } from "@/components/ui/kit";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -27,90 +27,45 @@ export const metadata: Metadata = {
   },
 };
 
-const iconMap: Record<string, React.ReactNode> = {
-  Palette: <Palette className="w-8 h-8 text-cyan-400" />,
-  Code2: <Code2 className="w-8 h-8 text-blue-400" />,
-  Cpu: <Cpu className="w-8 h-8 text-purple-400" />,
-  Share2: <Share2 className="w-8 h-8 text-pink-400" />,
-  PenTool: <PenTool className="w-8 h-8 text-amber-400" />,
-  Target: <Target className="w-8 h-8 text-emerald-400" />,
-};
-
 export default function ServicesPage() {
   return (
-    <div className="space-y-20 py-10">
-      {/* Services Hero Header */}
-      <section className="text-center max-w-4xl mx-auto px-4 space-y-6">
-        <div className="inline-flex items-center space-x-2 text-xs font-bold text-blue-400 uppercase tracking-widest bg-blue-500/10 px-4 py-2 rounded-full border border-blue-500/20">
-          <Sparkles className="w-4 h-4" />
-          <span>Full-Spectrum Digital Capabilities</span>
-        </div>
+    <>
+      <PageHeader
+        crumbs={[{ name: "Home", href: "/" }, { name: "Services" }]}
+        title="Six services, one studio"
+        lead="Design, build and grow: every service starts with a written scope and a fixed price."
+      />
 
-        <h1 className="text-4xl sm:text-6xl font-extrabold font-heading text-white tracking-tight">
-          Comprehensive Capabilities for Modern{" "}
-          <span className="gradient-text-blue-purple">Enterprise Growth.</span>
-        </h1>
-
-        <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
-          We combine cutting-edge software architecture, human-centric UI/UX design, and targeted digital marketing to build products that scale.
-        </p>
-      </section>
-
-      {/* Services Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {SERVICES_DATA.map((service) => (
-            <div
-              key={service.id}
-              className="p-8 rounded-2xl glass-panel border border-slate-800 flex flex-col justify-between hover:border-blue-500/50 transition-all group"
-            >
-              <div className="space-y-5">
-                <div className="flex items-center justify-between">
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-                    {iconMap[service.iconName]}
-                  </div>
-                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-                    From {service.pricingStarting}
-                  </span>
+      <section className="py-16 md:py-24">
+        <div className="container-page">
+          <ol className="border-t border-rule-strong">
+            {SERVICES_DATA.map((s, i) => (
+              <li key={s.id} className="grid gap-6 border-b border-rule-strong py-10 md:grid-cols-12 md:gap-8">
+                <span className="figure text-sm text-muted md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
+                <div className="md:col-span-5">
+                  <h2 className="h-section text-[clamp(1.5rem,1.4vw+1rem,2rem)]">
+                    <Link href={`/services/${s.slug}`} className="hover:text-accent-deep">{s.title}</Link>
+                  </h2>
+                  <p className="figure mt-3 text-[0.9375rem] text-ink">from {s.pricingStarting}</p>
                 </div>
-
-                <h2 className="text-2xl font-bold font-heading text-white group-hover:text-blue-400 transition-colors">
-                  {service.title}
-                </h2>
-
-                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                  {service.fullDescription}
-                </p>
-
-                {/* Subcategories list */}
-                <div className="space-y-2 pt-2">
-                  <span className="text-xs font-bold text-slate-300 uppercase tracking-wider block">Key Offerings:</span>
-                  <div className="grid grid-cols-2 gap-1.5">
-                    {service.subCategories.slice(0, 6).map((sub, i) => (
-                      <span key={i} className="text-[11px] text-slate-400 flex items-center space-x-1">
-                        <CheckCircle2 className="w-3 h-3 text-cyan-400 shrink-0" />
-                        <span className="truncate">{sub}</span>
-                      </span>
+                <div className="md:col-span-6">
+                  <p className="text-ink-2">{s.shortDescription}</p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {s.subCategories.slice(0, 5).map((sub) => (
+                      <li key={sub} className="rounded-[6px] border border-rule px-2 py-1 text-sm text-ink-2">{sub}</li>
                     ))}
-                  </div>
+                  </ul>
+                  <Link href={`/services/${s.slug}`} className="link mt-6 inline-block">
+                    Scope, process and FAQs for {s.title.toLowerCase()}
+                  </Link>
                 </div>
-              </div>
-
-              <div className="pt-6 mt-6 border-t border-slate-800">
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="w-full py-3 rounded-xl bg-slate-800 hover:bg-blue-600 text-white font-semibold text-xs flex items-center justify-center space-x-2 transition-colors"
-                >
-                  <span>View Detailed Service Page</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          ))}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       <CtaBanner />
-    </div>
+    </>
   );
 }

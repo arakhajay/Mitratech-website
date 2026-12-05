@@ -1,176 +1,134 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
-import {
-  Bot,
-  Database,
-  ExternalLink,
-  ArrowRight,
-  ShieldCheck,
-  Zap,
-  CheckCircle2,
-  Sparkles,
-  Key,
-  Layers
-} from "lucide-react";
-import { PRODUCTS_DATA } from "@/constants/productsData";
+import { ArrowUpRight, FileText } from "lucide-react";
+import { Section } from "@/components/ui/kit";
+
+/* The two products, each shown doing its one job. Sample data only: example names and example.com addresses. */
+
+function ZivoxPreview() {
+  return (
+    <div className="rounded-panel border border-rule bg-[oklch(99.4%_0.002_85)] p-5 sm:p-6" aria-label="Zivox Agent answering a customer, sample conversation">
+      <div className="flex items-center justify-between border-b border-rule pb-4">
+        <p className="text-sm font-medium text-ink">Example Store assistant</p>
+        <p className="text-sm text-muted">Trained on 3 documents</p>
+      </div>
+      <div className="space-y-4 pt-5">
+        <div className="ml-auto max-w-[80%] rounded-card rounded-br-[4px] bg-paper-3 px-4 py-3 text-[0.9375rem] text-ink">
+          Do you deliver to Nashik, and how long does it take?
+        </div>
+        <div className="max-w-[88%] rounded-card rounded-bl-[4px] border border-rule bg-paper px-4 py-3">
+          <p className="text-[0.9375rem] text-ink">
+            Yes. Orders to Nashik ship the next working day and arrive in 3 to 5 days.
+          </p>
+          <p className="mt-3 inline-flex items-center gap-2 rounded-[6px] border border-accent bg-accent-wash px-2 py-1 text-sm text-accent-deep">
+            <FileText className="h-4 w-4" strokeWidth={1.5} />
+            shipping-policy.pdf, page 2
+          </p>
+        </div>
+        <div className="ml-auto max-w-[80%] rounded-card rounded-br-[4px] bg-paper-3 px-4 py-3 text-[0.9375rem] text-ink">
+          Can I change the address after ordering?
+        </div>
+        <p className="text-sm text-muted">Writing an answer from returns-and-changes.pdf…</p>
+      </div>
+    </div>
+  );
+}
+
+const leads = [
+  { name: "Example Dental Care", area: "Baner", email: "hello@example.com", rating: "4.8" },
+  { name: "Example Smile Clinic", area: "Kothrud", email: "desk@example.com", rating: "4.6" },
+  { name: "Example Family Dentist", area: "Hadapsar", email: "info@example.com", rating: "4.7" },
+  { name: "Example Ortho Studio", area: "Viman Nagar", email: "care@example.com", rating: "4.5" },
+];
+
+function LeadSparkPreview() {
+  return (
+    <div className="rounded-panel border border-rule bg-[oklch(99.4%_0.002_85)] p-5 sm:p-6" aria-label="LeadSpark search results, sample data">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-4">
+        <p className="text-sm text-ink">
+          <span className="text-muted">Search</span> dentists in Pune
+        </p>
+        <p className="text-sm text-muted">Google Maps, via your Apify key</p>
+      </div>
+      <table className="mt-2 w-full text-left text-[0.9375rem]">
+        <thead>
+          <tr className="text-sm text-muted">
+            <th className="py-3 pr-3 font-normal">Business</th>
+            <th className="hidden py-3 pr-3 font-normal sm:table-cell">Area</th>
+            <th className="py-3 pr-3 font-normal">Email</th>
+            <th className="py-3 text-right font-normal">Rating</th>
+          </tr>
+        </thead>
+        <tbody>
+          {leads.map((l, i) => (
+            <tr key={l.name} className={`border-t border-rule ${i === 0 ? "bg-accent-wash" : ""}`}>
+              <td className="py-3 pr-3 text-ink">{l.name}</td>
+              <td className="hidden py-3 pr-3 text-ink-2 sm:table-cell">{l.area}</td>
+              <td className="py-3 pr-3 text-ink-2">{l.email}</td>
+              <td className="figure py-3 text-right text-ink-2">{l.rating}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="mt-4 flex items-center justify-between border-t border-rule pt-4 text-sm">
+        <span className="text-muted">4 of 4 shown</span>
+        <span className="text-ink">Export CSV</span>
+      </div>
+    </div>
+  );
+}
 
 export function ProductsShowcase() {
   return (
-    <section className="py-24 relative bg-[#070A11] border-t border-b border-slate-800/80 overflow-hidden">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-purple-600/5 blur-[120px] pointer-events-none rounded-full" />
-      <div className="absolute top-1/2 right-0 w-96 h-96 bg-blue-600/5 blur-[120px] pointer-events-none rounded-full" />
+    <Section id="products">
+      <div className="grid gap-6 lg:grid-cols-12">
+        <h2 className="h-section lg:col-span-7">Two products we built and still run</h2>
+        <p className="lead lg:col-span-5 lg:self-end">
+          The same stack we use for client work, tested every day by our own customers.
+        </p>
+      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-800/80 pb-8">
-          <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 text-xs font-semibold text-cyan-300">
-              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Proprietary In-House Software</span>
-            </div>
-
-            <h2 className="text-3xl sm:text-5xl font-extrabold font-heading text-white tracking-tight">
-              Production SaaS Products Engineered by MitraTech.
-            </h2>
-
-            <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-              Beyond our bespoke engineering studio, we build and operate proprietary AI & B2B automation platforms that power businesses worldwide.
-            </p>
-          </div>
-
-          <Link
-            href="/products"
-            className="inline-flex items-center space-x-2 text-xs font-bold text-cyan-400 hover:text-blue-400 transition-colors shrink-0 group"
-          >
-            <span>View All SaaS Products</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
+      <div className="mt-16 grid items-center gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <ZivoxPreview />
         </div>
-
-        {/* 2-Column Asymmetric Product Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Product 1: Zivox Agent */}
-          <div className="p-8 sm:p-10 rounded-3xl bg-slate-900/60 border border-slate-800 hover:border-purple-500/40 transition-all flex flex-col justify-between space-y-8 group">
-            <div className="space-y-6">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-3">
-                  <div className="w-12 h-12 rounded-2xl bg-purple-950/80 border border-purple-500/30 flex items-center justify-center text-purple-300">
-                    <Bot className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold font-heading text-white">Zivox Agent</h3>
-                    <p className="text-xs text-purple-300 font-mono">Autonomous AI Support Bot</p>
-                  </div>
-                </div>
-                <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20">
-                  Truth-First RAG
-                </span>
-              </div>
-
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Automates up to 85% of customer support volume with zero hallucinations. Dynamically embeds verified source citations and seamlessly escalates complex requests to human teams.
-              </p>
-
-              <div className="space-y-2.5 pt-2 text-xs text-slate-300 font-medium">
-                <div className="flex items-center space-x-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Verified clickable source citations for every answer</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Instant 1-line script embed on any web stack</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>WhatsApp, Slack & Zendesk multi-channel sync</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <a
-                href="https://www.zivoxagent.com/"
-                target="_blank"
-                rel="noreferrer"
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-lg shadow-purple-600/20 flex items-center justify-center space-x-2 transition-all group-hover:scale-105"
-              >
-                <span>Launch Zivox App</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-
-              <Link
-                href="/products/zivox-agent"
-                className="w-full sm:w-auto text-xs font-semibold text-slate-400 hover:text-white flex items-center justify-center space-x-1.5 transition-colors"
-              >
-                <span>Read Full Technical Architecture</span>
-                <ArrowRight className="w-3.5 h-3.5 text-purple-400" />
-              </Link>
-            </div>
-          </div>
-
-          {/* Product 2: LeadSpark AI */}
-          <div className="p-8 sm:p-10 rounded-3xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between space-y-8 group">
-            <div className="space-y-6">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-3">
-                  <div className="w-12 h-12 rounded-2xl bg-cyan-950/80 border border-cyan-500/30 flex items-center justify-center text-cyan-300">
-                    <Database className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold font-heading text-white">LeadSpark AI</h3>
-                    <p className="text-xs text-cyan-300 font-mono">B2B Lead Generation & Scraper</p>
-                  </div>
-                </div>
-                <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
-                  Zero-Markup BYOK
-                </span>
-              </div>
-
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Extract thousands of verified phone numbers, business emails, and location data directly from Google Maps and web directories with 100% transparent direct Apify cost pricing.
-              </p>
-
-              <div className="space-y-2.5 pt-2 text-xs text-slate-300 font-medium">
-                <div className="flex items-center space-x-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Bring Your Own Key (BYOK) — Pay $0 subscription markup</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Deep Google Maps & business registry scraping</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>1-Click CSV export & direct WhatsApp outreach list</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <a
-                href="https://leadspark-apify.vercel.app/"
-                target="_blank"
-                rel="noreferrer"
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs shadow-lg shadow-cyan-600/20 flex items-center justify-center space-x-2 transition-all group-hover:scale-105"
-              >
-                <span>Launch LeadSpark App</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-
-              <Link
-                href="/products/leadspark"
-                className="w-full sm:w-auto text-xs font-semibold text-slate-400 hover:text-white flex items-center justify-center space-x-1.5 transition-colors"
-              >
-                <span>Read Full Technical Architecture</span>
-                <ArrowRight className="w-3.5 h-3.5 text-cyan-400" />
-              </Link>
-            </div>
+        <div className="lg:col-span-5 lg:pl-6">
+          <h3 className="h-card">Zivox Agent</h3>
+          <p className="mt-3 text-ink-2">
+            A support chatbot trained on your website, PDFs and Notion pages. Every answer links the page it came from, and it hands
+            hard questions to a person.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="https://www.zivoxagent.com/" target="_blank" rel="noreferrer" className="btn btn-quiet btn-sm">
+              Open zivoxagent.com <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+            </a>
+            <Link href="/products/zivox-agent" className="btn btn-quiet btn-sm border-transparent">
+              How it works
+            </Link>
           </div>
         </div>
       </div>
-    </section>
+
+      <div className="mt-20 grid items-center gap-10 lg:grid-cols-12">
+        <div className="order-2 lg:order-1 lg:col-span-5 lg:pr-6">
+          <h3 className="h-card">LeadSpark AI</h3>
+          <p className="mt-3 text-ink-2">
+            Finds businesses on Google Maps and directories, cleans the emails and phone numbers, and exports a list. It runs on your
+            own Apify key, so you pay Apify's rate with no markup.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="https://leadspark-apify.vercel.app/" target="_blank" rel="noreferrer" className="btn btn-quiet btn-sm">
+              Open LeadSpark <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+            </a>
+            <Link href="/products/leadspark" className="btn btn-quiet btn-sm border-transparent">
+              How it works
+            </Link>
+          </div>
+        </div>
+        <div className="order-1 lg:order-2 lg:col-span-7">
+          <LeadSparkPreview />
+        </div>
+      </div>
+    </Section>
   );
 }
