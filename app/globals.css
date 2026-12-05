@@ -146,9 +146,26 @@
   .silk > * { position: relative; z-index: 1; }
 
   /* Entrance */
-  .reveal { opacity: 0; transform: translateY(16px); filter: blur(8px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out), filter 0.8s var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
-  .reveal.is-in { opacity: 1; transform: none; filter: none; }
+  /* Scroll reveals. `.reveal` is set by hand; `[data-rv]` is added by MotionLayer to every
+     block below the fold. Each kind moves a little differently; the batch sets --d to stagger. */
+  .reveal, [data-rv] {
+    --rv-y: 18px; --rv-s: 1; --rv-b: 6px;
+    opacity: 0;
+    transform: translate3d(0, var(--rv-y), 0) scale(var(--rv-s));
+    filter: blur(var(--rv-b));
+    transition: opacity 0.9s var(--ease-out), transform 1.1s var(--ease-out), filter 0.9s var(--ease-out);
+    transition-delay: var(--d, 0ms);
+  }
+  [data-rv="card"] { --rv-y: 28px; --rv-s: 0.97; --rv-b: 4px; }
+  [data-rv="media"] { --rv-y: 0px; --rv-s: 1.06; --rv-b: 12px; }
+  [data-rv="line"] { --rv-y: 12px; --rv-b: 4px; }
+  .reveal.is-in, [data-rv].is-in { opacity: 1; transform: none; filter: none; }
   .no-js .reveal { opacity: 1; transform: none; filter: none; }
+
+  /* Hero headline: words rise one after another */
+  .word { display: inline-block; animation: word-in 1s var(--ease-out) both; animation-delay: calc(150ms + var(--w, 0) * 70ms); }
+  .page-enter { animation: page-in 0.6s var(--ease-out) both; }
+  .nav-in { animation: nav-in 0.8s var(--ease-out) both; }
 
   .rise { animation: rise 0.8s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms); }
 
@@ -190,6 +207,9 @@
 @keyframes silk-a { 0%, 100% { transform: translate(-10%, -5%) rotate(-5deg); } 50% { transform: translate(5%, 3%) rotate(3deg); } }
 @keyframes silk-b { 0%, 100% { transform: translate(10%, 5%) rotate(3deg); } 50% { transform: translate(-5%, -3%) rotate(-5deg); } }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes word-in { from { opacity: 0; transform: translateY(45%); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nav-in { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
 @keyframes toast-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -201,7 +221,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  .reveal { opacity: 1; transform: none; filter: none; }
+  .reveal, [data-rv] { opacity: 1; transform: none; filter: none; }
 }
 
 /* Light-theme tubes: the canvas paints black, so invert it and multiply it into the silk.
