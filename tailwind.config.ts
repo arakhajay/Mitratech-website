@@ -36,7 +36,7 @@ const config: Config = {
       transitionDuration: { micro: "120ms", short: "200ms", long: "420ms" },
     },
   },
-  plugins: [],
+  plugins: [require("@tailwindcss/typography")],
 };
 
 export default config;

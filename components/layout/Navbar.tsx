@@ -15,6 +15,7 @@ const navLinks = [
   { name: "Services", href: "/services", menu: "services" as const },
   { name: "Products", href: "/products", menu: "products" as const },
   { name: "Pricing", href: "/pricing" },
+  { name: "Blog", href: "/blog" },
   { name: "FAQ", href: "/faq" },
   { name: "Contact", href: "/contact" },
 ];

@@ -43,6 +43,7 @@ export function Footer() {
             <li><Link href="/about" className="link-quiet">About</Link></li>
             <li><Link href="/pricing" className="link-quiet">Pricing</Link></li>
             <li><Link href="/blog" className="link-quiet">Blog</Link></li>
+            <li><Link href="/blog" className="link-quiet">Blog</Link></li>
             <li><Link href="/faq" className="link-quiet">FAQ</Link></li>
             <li><Link href="/contact" className="link-quiet">Contact</Link></li>
           </ul>

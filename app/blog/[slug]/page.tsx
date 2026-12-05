@@ -1,10 +1,10 @@
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BLOG_POSTS } from "@/constants/blogData";
+import { getAllBlogPosts, getBlogPostBySlugWithFallback } from "@/lib/blog";
 import { getArticleSchema, getBreadcrumbSchema } from "@/lib/jsonld";
 import { CtaBanner } from "@/components/home/CtaBanner";
-import { Markdown } from "@/lib/markdown";
+import { MarkdownContent } from "@/components/blog/MarkdownContent";
 import { formatDate } from "@/lib/utils";
 
 interface Props {
@@ -12,14 +12,15 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  return BLOG_POSTS.map((post) => ({
+  const posts = await getAllBlogPosts();
+  return posts.map((post) => ({
     slug: post.slug,
   }));
 }
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const post = await getBlogPostBySlugWithFallback(slug);
   if (!post) return { title: "Post Not Found" };
 
   const url = `https://www.mitratechservices.in/blog/${slug}`;
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const post = await getBlogPostBySlugWithFallback(slug);
 
   if (!post) {
     notFound();
@@ -63,7 +64,7 @@ export default async function BlogPostPage({ params }: Props) {
     { name: "Blog", url: "https://www.mitratechservices.in/blog" },
     { name: post.title, url: `https://www.mitratechservices.in/blog/${post.slug}` },
   ]);
-  const more = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const more = (await getAllBlogPosts()).filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
     <>
@@ -98,7 +99,7 @@ export default async function BlogPostPage({ params }: Props) {
 
         <div className="container-page grid gap-12 py-16 lg:grid-cols-12">
           <div className="prose-page lg:col-span-8">
-            <Markdown source={post.content} />
+            <MarkdownContent content={post.content} />
           </div>
           <aside className="lg:col-span-3 lg:col-start-10">
             <div className="lg:sticky lg:top-24 space-y-8">
