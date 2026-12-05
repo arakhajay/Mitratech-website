@@ -1,23 +1,18 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { StickyQuoteCTA } from "@/components/layout/StickyQuoteCTA";
+import { MotionLayer } from "@/components/layout/MotionLayer";
 import { getOrganizationSchema, getLocalBusinessSchema } from "@/lib/jsonld";
 
-const spaceGrotesk = Space_Grotesk({
+const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-jetbrains",
+  weight: ["500"],
 });
 
 export const metadata: Metadata = {
@@ -105,8 +100,11 @@ export default function RootLayout({
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
   return (
-    <html lang="en-IN" className={`dark ${spaceGrotesk.variable} ${inter.variable}`}>
+    <html lang="en-IN" className={`no-js ${jetbrains.variable}`} suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.remove('no-js')" }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
@@ -116,7 +114,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localSchema) }}
         />
       </head>
-      <body className="min-h-screen bg-[#0F172A] text-[#F8FAFC] antialiased selection:bg-blue-600 selection:text-white">
+      <body className="min-h-screen bg-paper text-ink antialiased">
         {gaId && (
           <>
             <Script
@@ -144,8 +142,9 @@ export default function RootLayout({
             `}
           </Script>
         )}
+        <MotionLayer />
         <Navbar />
-        <main className="pt-20 min-h-screen">{children}</main>
+        <main className="min-h-screen pt-28">{children}</main>
         <Footer />
         <StickyQuoteCTA />
         <FloatingWhatsApp />

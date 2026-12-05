@@ -47,31 +47,31 @@ export default async function CaseStudyPage({ params }: Props) {
       <section className="max-w-5xl mx-auto px-4 space-y-6">
         <Link
           href="/portfolio"
-          className="inline-flex items-center space-x-2 text-xs font-semibold text-slate-400 hover:text-cyan-400 transition-colors"
+          className="inline-flex items-center space-x-2 text-xs font-semibold text-ink/60 hover:text-accent transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Portfolio</span>
         </Link>
 
         <div className="space-y-4">
-          <span className="inline-block px-3.5 py-1.5 rounded-full bg-blue-600/20 text-cyan-300 text-xs font-bold border border-blue-500/30">
+          <span className="inline-block px-3.5 py-1.5 rounded-full bg-accent/10 text-accent text-xs font-bold border border-accent/25">
             {project.category} Case Study
           </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold font-heading text-white tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-bold font-heading text-ink tracking-tight leading-tight">
             {project.title}
           </h1>
-          <p className="text-slate-300 text-base sm:text-lg">
+          <p className="text-ink/75 text-base sm:text-lg">
             {project.summary}
           </p>
 
-          <div className="flex flex-wrap items-center gap-6 pt-2 text-xs text-slate-400 border-t border-slate-800">
-            <div>Client: <span className="text-white font-semibold">{project.client}</span></div>
+          <div className="flex flex-wrap items-center gap-6 pt-2 text-xs text-ink/60 border-t border-ink/10">
+            <div>Client: <span className="text-ink font-semibold">{project.client}</span></div>
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center space-x-1 text-cyan-400 hover:underline"
+                className="inline-flex items-center space-x-1 text-accent hover:underline"
               >
                 <span>Visit Live Application</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -83,7 +83,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
       {/* Main Cover Banner */}
       <section className="max-w-6xl mx-auto px-4">
-        <div className="relative w-full h-[400px] sm:h-[500px] rounded-3xl overflow-hidden border border-slate-800 shadow-2xl">
+        <div className="relative w-full h-[400px] sm:h-[500px] rounded-3xl overflow-hidden border border-ink/10 shadow-float">
           <Image
             src={project.thumbnail}
             alt={project.title}
@@ -95,13 +95,13 @@ export default async function CaseStudyPage({ params }: Props) {
 
       {/* Quantified Results Grid */}
       <section className="max-w-5xl mx-auto px-4">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 p-8 rounded-3xl glass-panel border border-blue-500/30 text-center">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 p-8 rounded-3xl glass-panel border border-accent/25 text-center">
           {project.results.map((res, i) => (
             <div key={i} className="space-y-1">
-              <div className="text-3xl sm:text-4xl font-extrabold font-heading text-white gradient-text-cyan-blue">
+              <div className="text-3xl sm:text-4xl font-bold font-heading text-ink gradient-text-cyan-blue">
                 {res.value}
               </div>
-              <div className="text-xs font-semibold text-slate-300 uppercase tracking-wider">{res.label}</div>
+              <div className="text-xs font-semibold text-ink/75 uppercase tracking-wider">{res.label}</div>
             </div>
           ))}
         </div>
@@ -109,23 +109,23 @@ export default async function CaseStudyPage({ params }: Props) {
 
       {/* Challenge & Solution */}
       <section className="max-w-5xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div className="p-8 rounded-2xl glass-panel border border-slate-800 space-y-4">
-          <h2 className="text-2xl font-bold font-heading text-white">The Challenge</h2>
-          <p className="text-sm text-slate-300 leading-relaxed">{project.challenge}</p>
+        <div className="p-8 rounded-2xl glass-panel border border-ink/10 space-y-4">
+          <h2 className="text-2xl font-bold font-heading text-ink">The Challenge</h2>
+          <p className="text-sm text-ink/75 leading-relaxed">{project.challenge}</p>
         </div>
 
-        <div className="p-8 rounded-2xl glass-panel border border-slate-800 space-y-4">
-          <h2 className="text-2xl font-bold font-heading text-white">Our Technical Solution</h2>
-          <p className="text-sm text-slate-300 leading-relaxed">{project.solution}</p>
+        <div className="p-8 rounded-2xl glass-panel border border-ink/10 space-y-4">
+          <h2 className="text-2xl font-bold font-heading text-ink">Our Technical Solution</h2>
+          <p className="text-sm text-ink/75 leading-relaxed">{project.solution}</p>
         </div>
       </section>
 
       {/* Tech Stack Used */}
       <section className="max-w-5xl mx-auto px-4 text-center space-y-4">
-        <h3 className="text-xl font-bold font-heading text-white">Technologies & Tools</h3>
+        <h3 className="text-xl font-bold font-heading text-ink">Technologies & Tools</h3>
         <div className="flex flex-wrap justify-center gap-2">
           {project.technologies.map((tech, i) => (
-            <span key={i} className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-cyan-300 font-semibold">
+            <span key={i} className="px-4 py-2 rounded-xl bg-white border border-ink/10 text-xs text-accent font-semibold">
               {tech}
             </span>
           ))}
@@ -135,9 +135,9 @@ export default async function CaseStudyPage({ params }: Props) {
       {/* Client Testimonial if present */}
       {project.testimonial && (
         <section className="max-w-4xl mx-auto px-4">
-          <div className="p-8 rounded-3xl glass-panel border border-purple-500/30 space-y-4">
-            <Quote className="w-8 h-8 text-purple-400" />
-            <p className="text-base sm:text-lg text-slate-200 italic font-medium leading-relaxed">
+          <div className="p-8 rounded-3xl glass-panel border border-accent/25 space-y-4">
+            <Quote className="w-8 h-8 text-accent" />
+            <p className="text-base sm:text-lg text-ink italic font-medium leading-relaxed">
               "{project.testimonial.quote}"
             </p>
             <div className="flex items-center space-x-3 pt-2">
@@ -145,8 +145,8 @@ export default async function CaseStudyPage({ params }: Props) {
                 <Image src={project.testimonial.avatar} alt={project.testimonial.author} fill className="object-cover" />
               </div>
               <div>
-                <div className="text-sm font-bold text-white">{project.testimonial.author}</div>
-                <div className="text-xs text-slate-400">{project.testimonial.role}, {project.testimonial.company}</div>
+                <div className="text-sm font-bold text-ink">{project.testimonial.author}</div>
+                <div className="text-xs text-ink/60">{project.testimonial.role}, {project.testimonial.company}</div>
               </div>
             </div>
           </div>
