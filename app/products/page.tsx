@@ -128,7 +128,7 @@ export default function ProductsPage() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-ink/10">
                   {product.stats.map((st, i) => (
                     <div key={i} className="p-2.5 rounded-xl bg-white border border-ink/10 text-center">
-                      <div className="text-base font-bold text-accent font-heading">{st.value}</div>
+                      <div data-count className="text-base font-bold text-accent font-heading">{st.value}</div>
                       <div className="text-[10px] text-ink/60 truncate">{st.label}</div>
                     </div>
                   ))}

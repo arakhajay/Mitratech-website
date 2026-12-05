@@ -75,7 +75,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-4 sm:pt-4">
+      <header className="nav-in fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-4 sm:pt-4">
         <div
           className={`glass mx-auto flex max-w-page items-center justify-between rounded-full py-2 pl-5 pr-2.5 transition-shadow duration-300 ${
             isScrolled ? "shadow-float" : ""

@@ -213,7 +213,7 @@ export default async function ProductDetailPage({ params }: Props) {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-8 rounded-3xl glass-panel border border-ink/10 text-center">
             {product.stats.map((st, i) => (
               <div key={i} className="space-y-1">
-                <div className="text-3xl font-bold text-accent font-heading">{st.value}</div>
+                <div data-count className="text-3xl font-bold text-accent font-heading">{st.value}</div>
                 <div className="text-xs text-ink/60 font-medium">{st.label}</div>
               </div>
             ))}

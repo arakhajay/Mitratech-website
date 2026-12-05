@@ -70,7 +70,7 @@ export function QuickConsultModal({ isOpen, onClose, defaultService }: QuickCons
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white backdrop-blur-md transition-[color,background-color,border-color,transform,opacity,box-shadow] duration-300 rise">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40 backdrop-blur-md transition-[color,background-color,border-color,transform,opacity,box-shadow] duration-300 rise">
       <div className="relative w-full max-w-xl p-6 sm:p-8 rounded-2xl glass-panel border border-accent/25 shadow-float overflow-hidden">
         {/* Glowing Background Orbs */}
 
