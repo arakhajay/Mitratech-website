@@ -24,17 +24,17 @@ export function StickyQuoteCTA() {
 
   return (
     <>
-      <div className="fixed bottom-6 left-6 z-40 hidden md:flex items-center space-x-3 p-3 rounded-2xl glass-panel border border-blue-500/30 shadow-2xl animate-fadeIn">
-        <div className="w-8 h-8 rounded-xl bg-blue-600/20 text-cyan-400 flex items-center justify-center">
-          <Sparkles className="w-4 h-4 animate-spin-slow" />
+      <div className="fixed bottom-6 left-6 z-40 hidden md:flex items-center space-x-3 p-3 rounded-2xl glass-panel border border-accent/25 shadow-float rise">
+        <div className="w-8 h-8 rounded-xl bg-accent/10 text-accent flex items-center justify-center">
+          <Sparkles className="w-4 h-4 " />
         </div>
         <div className="flex flex-col">
-          <span className="text-xs font-bold text-white">Have a Project in Mind?</span>
-          <span className="text-[11px] text-slate-400">Get a free proposal & estimate in 24h</span>
+          <span className="text-xs font-bold text-ink">Have a Project in Mind?</span>
+          <span className="text-[11px] text-ink/60">Get a free proposal & estimate in 24h</span>
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="ml-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white text-xs font-semibold flex items-center space-x-1.5 shadow-md transition-all active:scale-95"
+          className="ml-2 px-3.5 py-2 rounded-full bg-ink hover:bg-accent text-white text-xs font-semibold flex items-center space-x-1.5 shadow-md transition-[color,background-color,border-color,transform,opacity,box-shadow] active:scale-95"
         >
           <span>Get Quote</span>
           <ArrowRight className="w-3.5 h-3.5" />

@@ -12,13 +12,22 @@ interface TubesBackgroundProps {
   children?: React.ReactNode;
   className?: string;
   enableClickInteraction?: boolean;
+  /** Tube colors and light colors; the defaults are the original neon set. */
+  colors?: string[];
+  lightColors?: string[];
+  /** Palettes cycled on click instead of fully random colors. */
+  palettes?: { colors: string[]; lights: string[] }[];
 }
 
 export function TubesBackground({
   children,
   className = "",
   enableClickInteraction = true,
+  colors = ["#f967fb", "#53bc28", "#6958d5"],
+  lightColors = ["#83f36e", "#fe8a2e", "#ff008a", "#60aed5"],
+  palettes,
 }: TubesBackgroundProps) {
+  const paletteIndex = useRef(0);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -30,6 +39,7 @@ export function TubesBackground({
 
     const initTubes = async () => {
       if (!canvasRef.current) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
       try {
         // Load locally saved public script for zero-latency instant execution
@@ -44,10 +54,10 @@ export function TubesBackground({
 
         const app = TubesCursor(canvas, {
           tubes: {
-            colors: ["#f967fb", "#53bc28", "#6958d5"],
+            colors,
             lights: {
               intensity: 200,
-              colors: ["#83f36e", "#fe8a2e", "#ff008a", "#60aed5"],
+              colors: lightColors,
             },
           },
         });
@@ -89,8 +99,13 @@ export function TubesBackground({
     if (!enableClickInteraction || !tubesRef.current) return;
 
     try {
-      const colors = randomColors(3);
-      const lightsColors = randomColors(4);
+      let colors = randomColors(3);
+      let lightsColors = randomColors(4);
+      if (palettes && palettes.length) {
+        paletteIndex.current = (paletteIndex.current + 1) % palettes.length;
+        colors = palettes[paletteIndex.current].colors;
+        lightsColors = palettes[paletteIndex.current].lights;
+      }
 
       if (tubesRef.current.tubes?.setColors) {
         tubesRef.current.tubes.setColors(colors);
@@ -111,7 +126,7 @@ export function TubesBackground({
     >
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full block z-0"
+        className={`absolute inset-0 w-full h-full block z-0 transition-opacity duration-1000 ${isLoaded ? "opacity-100" : "opacity-0"}`}
         style={{ touchAction: "none", width: "100%", height: "100%" }}
       />
 

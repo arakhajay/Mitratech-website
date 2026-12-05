@@ -28,12 +28,12 @@ export const metadata: Metadata = {
 };
 
 const iconMap: Record<string, React.ReactNode> = {
-  Palette: <Palette className="w-8 h-8 text-cyan-400" />,
-  Code2: <Code2 className="w-8 h-8 text-blue-400" />,
-  Cpu: <Cpu className="w-8 h-8 text-purple-400" />,
-  Share2: <Share2 className="w-8 h-8 text-pink-400" />,
-  PenTool: <PenTool className="w-8 h-8 text-amber-400" />,
-  Target: <Target className="w-8 h-8 text-emerald-400" />,
+  Palette: <Palette className="w-8 h-8 text-accent" />,
+  Code2: <Code2 className="w-8 h-8 text-accent" />,
+  Cpu: <Cpu className="w-8 h-8 text-accent" />,
+  Share2: <Share2 className="w-8 h-8 text-accent" />,
+  PenTool: <PenTool className="w-8 h-8 text-star" />,
+  Target: <Target className="w-8 h-8 text-success" />,
 };
 
 export default function ServicesPage() {
@@ -41,17 +41,17 @@ export default function ServicesPage() {
     <div className="space-y-20 py-10">
       {/* Services Hero Header */}
       <section className="text-center max-w-4xl mx-auto px-4 space-y-6">
-        <div className="inline-flex items-center space-x-2 text-xs font-bold text-blue-400 uppercase tracking-widest bg-blue-500/10 px-4 py-2 rounded-full border border-blue-500/20">
+        <div className="inline-flex items-center space-x-2 text-xs font-bold text-accent uppercase tracking-widest bg-accent/10 px-4 py-2 rounded-full border border-accent/25">
           <Sparkles className="w-4 h-4" />
           <span>Full-Spectrum Digital Capabilities</span>
         </div>
 
-        <h1 className="text-4xl sm:text-6xl font-extrabold font-heading text-white tracking-tight">
+        <h1 className="text-4xl sm:text-6xl font-bold font-heading text-ink tracking-tight">
           Comprehensive Capabilities for Modern{" "}
           <span className="gradient-text-blue-purple">Enterprise Growth.</span>
         </h1>
 
-        <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+        <p className="text-ink/75 text-base sm:text-lg max-w-2xl mx-auto">
           We combine cutting-edge software architecture, human-centric UI/UX design, and targeted digital marketing to build products that scale.
         </p>
       </section>
@@ -62,33 +62,33 @@ export default function ServicesPage() {
           {SERVICES_DATA.map((service) => (
             <div
               key={service.id}
-              className="p-8 rounded-2xl glass-panel border border-slate-800 flex flex-col justify-between hover:border-blue-500/50 transition-all group"
+              className="p-8 rounded-2xl glass-panel border border-ink/10 flex flex-col justify-between hover:border-accent/50 transition-[color,background-color,border-color,transform,opacity,box-shadow] group"
             >
               <div className="space-y-5">
                 <div className="flex items-center justify-between">
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+                  <div className="p-3.5 rounded-xl bg-white border border-ink/10">
                     {iconMap[service.iconName]}
                   </div>
-                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-paper-2 text-ink/75 border border-ink/10">
                     From {service.pricingStarting}
                   </span>
                 </div>
 
-                <h2 className="text-2xl font-bold font-heading text-white group-hover:text-blue-400 transition-colors">
+                <h2 className="text-2xl font-bold font-heading text-ink group-hover:text-accent transition-colors">
                   {service.title}
                 </h2>
 
-                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                <p className="text-xs sm:text-sm text-ink/60 leading-relaxed">
                   {service.fullDescription}
                 </p>
 
                 {/* Subcategories list */}
                 <div className="space-y-2 pt-2">
-                  <span className="text-xs font-bold text-slate-300 uppercase tracking-wider block">Key Offerings:</span>
+                  <span className="text-xs font-bold text-ink/75 uppercase tracking-wider block">Key Offerings:</span>
                   <div className="grid grid-cols-2 gap-1.5">
                     {service.subCategories.slice(0, 6).map((sub, i) => (
-                      <span key={i} className="text-[11px] text-slate-400 flex items-center space-x-1">
-                        <CheckCircle2 className="w-3 h-3 text-cyan-400 shrink-0" />
+                      <span key={i} className="text-[11px] text-ink/60 flex items-center space-x-1">
+                        <CheckCircle2 className="w-3 h-3 text-accent shrink-0" />
                         <span className="truncate">{sub}</span>
                       </span>
                     ))}
@@ -96,10 +96,10 @@ export default function ServicesPage() {
                 </div>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-slate-800">
+              <div className="pt-6 mt-6 border-t border-ink/10">
                 <Link
                   href={`/services/${service.slug}`}
-                  className="w-full py-3 rounded-xl bg-slate-800 hover:bg-blue-600 text-white font-semibold text-xs flex items-center justify-center space-x-2 transition-colors"
+                  className="w-full py-3 rounded-xl bg-paper-2 hover:bg-accent text-ink font-semibold text-xs flex items-center justify-center space-x-2 transition-colors"
                 >
                   <span>View Detailed Service Page</span>
                   <ArrowRight className="w-4 h-4" />

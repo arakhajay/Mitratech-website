@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   Menu,
@@ -20,18 +19,20 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { QuickConsultModal } from "@/components/ui/QuickConsultModal";
+import { Logo } from "@/components/ui/Logo";
 import { SERVICES_DATA } from "@/constants/servicesData";
 import { PRODUCTS_DATA } from "@/constants/productsData";
 
+const icon = "w-[18px] h-[18px]";
 const iconMap: Record<string, React.ReactNode> = {
-  Palette: <Palette className="w-5 h-5 text-cyan-400" />,
-  Code2: <Code2 className="w-5 h-5 text-blue-400" />,
-  Cpu: <Cpu className="w-5 h-5 text-purple-400" />,
-  Share2: <Share2 className="w-5 h-5 text-pink-400" />,
-  PenTool: <PenTool className="w-5 h-5 text-amber-400" />,
-  Target: <Target className="w-5 h-5 text-emerald-400" />,
-  Bot: <Bot className="w-5 h-5 text-cyan-400" />,
-  Search: <Search className="w-5 h-5 text-purple-400" />,
+  Palette: <Palette className={icon} />,
+  Code2: <Code2 className={icon} />,
+  Cpu: <Cpu className={icon} />,
+  Share2: <Share2 className={icon} />,
+  PenTool: <PenTool className={icon} />,
+  Target: <Target className={icon} />,
+  Bot: <Bot className={icon} />,
+  Search: <Search className={icon} />,
 };
 
 export function Navbar() {
@@ -42,16 +43,16 @@ export function Navbar() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+    setActiveDropdown(null);
+  }, [pathname]);
 
   const navLinks = [
     { name: "Home", href: "/" },
@@ -64,32 +65,30 @@ export function Navbar() {
     { name: "Contact", href: "/contact" },
   ];
 
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const linkCls = (active: boolean) =>
+    `relative flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors duration-200 ${
+      active ? "text-ink" : "text-ink/70 hover:text-ink"
+    }`;
+  const underline = (active: boolean) =>
+    active ? <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-accent" /> : null;
+
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled
-            ? "glass-navbar py-3 shadow-lg shadow-black/40"
-            : "bg-transparent py-5"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Brand Logo - Pure Vector SVG */}
-          <Link href="/" className="flex items-center group py-1" aria-label="MitraTech Home">
-            <Image
-              src="/logo.svg"
-              alt="Mitratech Services"
-              width={190}
-              height={44}
-              priority
-              className="h-10 w-auto object-contain transition-transform group-hover:scale-105"
-            />
+      <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-4 sm:pt-4">
+        <div
+          className={`glass mx-auto flex max-w-page items-center justify-between rounded-full py-2 pl-5 pr-2.5 transition-shadow duration-300 ${
+            isScrolled ? "shadow-float" : ""
+          }`}
+        >
+          <Link href="/" className="flex items-center py-1" aria-label="MitraTech Home">
+            <Logo className="h-9 w-auto" />
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-1">
+          <nav className="hidden items-center lg:flex" aria-label="Main">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
+              const active = isActive(link.href);
 
               if (link.hasDropdown === "services") {
                 return (
@@ -99,45 +98,30 @@ export function Navbar() {
                     onMouseEnter={() => setActiveDropdown("services")}
                     onMouseLeave={() => setActiveDropdown(null)}
                   >
-                    <Link
-                      href="/services"
-                      className={`flex items-center space-x-1 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        pathname.startsWith("/services")
-                          ? "text-blue-400 bg-blue-500/10"
-                          : "text-slate-300 hover:text-white hover:bg-slate-800/50"
-                      }`}
-                    >
+                    <Link href="/services" className={linkCls(active)} aria-expanded={activeDropdown === "services"}>
                       <span>{link.name}</span>
-                      <ChevronDown
-                        className={`w-4 h-4 transition-transform duration-200 ${
-                          activeDropdown === "services" ? "rotate-180 text-blue-400" : ""
-                        }`}
-                      />
+                      <ChevronDown className={`h-3.5 w-3.5 opacity-60 transition-transform duration-200 ${activeDropdown === "services" ? "rotate-180" : ""}`} />
+                      {underline(active)}
                     </Link>
 
-                    {/* Services Mega Menu Dropdown */}
                     {activeDropdown === "services" && (
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 w-[680px] pt-3 animate-fadeIn">
-                        <div className="p-5 rounded-2xl glass-panel border border-slate-700/80 shadow-2xl grid grid-cols-2 gap-3">
+                      <div className="absolute left-1/2 top-full w-[680px] -translate-x-1/2 pt-4">
+                        <div className="glass rise grid grid-cols-2 gap-1 rounded-3xl p-3">
                           {SERVICES_DATA.map((service) => (
                             <Link
                               key={service.id}
                               href={`/services/${service.slug}`}
                               onClick={() => setActiveDropdown(null)}
-                              className="flex items-start space-x-3 p-3 rounded-xl hover:bg-slate-800/80 border border-transparent hover:border-slate-700 transition-all group"
+                              className="group flex items-start gap-3 rounded-2xl p-3 transition-colors duration-200 hover:bg-paper-2"
                             >
-                              <div className="p-2 rounded-lg bg-slate-900 border border-slate-800 group-hover:scale-110 transition-transform">
-                                {iconMap[service.iconName]}
-                              </div>
-                              <div className="flex-1 min-w-0">
-                                <div className="text-xs font-bold text-white group-hover:text-blue-400 transition-colors flex items-center justify-between">
+                              <span className="icon-tile shrink-0">{iconMap[service.iconName]}</span>
+                              <span className="min-w-0 flex-1">
+                                <span className="flex items-center justify-between text-sm font-bold text-ink">
                                   <span className="truncate">{service.title}</span>
-                                  <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-blue-400 shrink-0" />
-                                </div>
-                                <p className="text-[11px] text-slate-400 line-clamp-2 mt-0.5">
-                                  {service.shortDescription}
-                                </p>
-                              </div>
+                                  <ArrowRight className="h-3.5 w-3.5 shrink-0 -translate-x-1 text-accent opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
+                                </span>
+                                <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-ink/55">{service.shortDescription}</span>
+                              </span>
                             </Link>
                           ))}
                         </div>
@@ -155,86 +139,54 @@ export function Navbar() {
                     onMouseEnter={() => setActiveDropdown("products")}
                     onMouseLeave={() => setActiveDropdown(null)}
                   >
-                    <Link
-                      href="/products"
-                      className={`flex items-center space-x-1 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        pathname.startsWith("/products")
-                          ? "text-blue-400 bg-blue-500/10"
-                          : "text-slate-300 hover:text-white hover:bg-slate-800/50"
-                      }`}
-                    >
+                    <Link href="/products" className={linkCls(active)} aria-expanded={activeDropdown === "products"}>
                       <span>{link.name}</span>
-                      <span className="px-1.5 py-0.2 text-[9px] font-bold bg-cyan-500/20 text-cyan-400 rounded-full border border-cyan-500/30">
-                        NEW
-                      </span>
-                      <ChevronDown
-                        className={`w-4 h-4 transition-transform duration-200 ${
-                          activeDropdown === "products" ? "rotate-180 text-blue-400" : ""
-                        }`}
-                      />
+                      <span className="rounded-full bg-accent/10 px-1.5 py-px text-[9px] font-bold text-accent">NEW</span>
+                      <ChevronDown className={`h-3.5 w-3.5 opacity-60 transition-transform duration-200 ${activeDropdown === "products" ? "rotate-180" : ""}`} />
+                      {underline(active)}
                     </Link>
 
-                    {/* Products Mega Menu Dropdown */}
                     {activeDropdown === "products" && (
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 w-[540px] pt-3 animate-fadeIn">
-                        <div className="p-4 rounded-2xl glass-panel border border-slate-700/80 shadow-2xl space-y-3">
-                          <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-2">
-                            Proprietary SaaS Solutions
-                          </div>
-
-                          <div className="space-y-2">
-                            {PRODUCTS_DATA.map((product) => (
-                              <div
-                                key={product.id}
-                                className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-blue-500/50 transition-all flex items-center justify-between group"
+                      <div className="absolute left-1/2 top-full w-[540px] -translate-x-1/2 pt-4">
+                        <div className="glass rise space-y-2 rounded-3xl p-3">
+                          <div className="kicker px-3 pt-2">Proprietary SaaS Solutions</div>
+                          {PRODUCTS_DATA.map((product) => (
+                            <div key={product.id} className="group flex items-center justify-between rounded-2xl p-3 transition-colors duration-200 hover:bg-paper-2">
+                              <Link
+                                href={`/products/${product.slug}`}
+                                onClick={() => setActiveDropdown(null)}
+                                className="flex flex-1 items-start gap-3"
                               >
-                                <Link
-                                  href={`/products/${product.slug}`}
-                                  onClick={() => setActiveDropdown(null)}
-                                  className="flex items-start space-x-3 flex-1"
-                                >
-                                  <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-cyan-400 group-hover:scale-105 transition-transform">
-                                    {iconMap[product.iconName]}
-                                  </div>
-                                  <div>
-                                    <div className="flex items-center space-x-2">
-                                      <span className="text-sm font-bold text-white group-hover:text-blue-400 transition-colors">
-                                        {product.name}
-                                      </span>
-                                      <span className="px-2 py-0.5 rounded-full bg-blue-500/10 text-[10px] font-semibold text-cyan-300 border border-blue-500/20">
-                                        {product.badge}
-                                      </span>
-                                    </div>
-                                    <p className="text-xs text-slate-400 line-clamp-1 mt-0.5">
-                                      {product.shortDescription}
-                                    </p>
-                                  </div>
-                                </Link>
-
-                                <a
-                                  href={product.externalUrl}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="p-2 rounded-lg bg-slate-800 hover:bg-blue-600 text-slate-300 hover:text-white transition-colors shrink-0 ml-3"
-                                  title={`Visit ${product.name} Official Website`}
-                                >
-                                  <ExternalLink className="w-4 h-4" />
-                                </a>
-                              </div>
-                            ))}
-                          </div>
-
-                          <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between px-2">
+                                <span className="icon-tile shrink-0">{iconMap[product.iconName]}</span>
+                                <span>
+                                  <span className="flex items-center gap-2">
+                                    <span className="text-sm font-bold text-ink">{product.name}</span>
+                                    <span className="rounded-full bg-paper-2 px-2 py-0.5 text-[10px] font-semibold text-ink/60">{product.badge}</span>
+                                  </span>
+                                  <span className="mt-0.5 line-clamp-1 block text-xs text-ink/55">{product.shortDescription}</span>
+                                </span>
+                              </Link>
+                              <a
+                                href={product.externalUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="ml-3 shrink-0 rounded-full p-2 text-ink/50 transition-colors duration-200 hover:bg-ink hover:text-white"
+                                title={`Visit ${product.name} Official Website`}
+                              >
+                                <ExternalLink className="h-4 w-4" />
+                              </a>
+                            </div>
+                          ))}
+                          <div className="flex items-center justify-between border-t border-ink/10 px-3 pb-1 pt-3">
                             <Link
                               href="/products"
                               onClick={() => setActiveDropdown(null)}
-                              className="text-xs font-semibold text-cyan-400 hover:text-blue-400 flex items-center space-x-1 transition-colors"
+                              className="flex items-center gap-1 text-xs font-bold text-accent hover:text-accent-deep"
                             >
                               <span>Explore All SaaS Products</span>
-                              <ArrowRight className="w-3.5 h-3.5" />
+                              <ArrowRight className="h-3.5 w-3.5" />
                             </Link>
-
-                            <span className="text-[10px] text-slate-500">Mitratech Services (OPC) Pvt Ltd</span>
+                            <span className="text-[10px] text-ink/45">Mitratech Services (OPC) Pvt Ltd</span>
                           </div>
                         </div>
                       </div>
@@ -244,64 +196,54 @@ export function Navbar() {
               }
 
               return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    isActive
-                      ? "text-blue-400 bg-blue-500/10"
-                      : "text-slate-300 hover:text-white hover:bg-slate-800/50"
-                  }`}
-                >
+                <Link key={link.name} href={link.href} className={linkCls(active)}>
                   {link.name}
+                  {underline(active)}
                 </Link>
               );
             })}
           </nav>
 
-          {/* CTA & Mobile Toggle */}
-          <div className="flex items-center space-x-3">
-            <Link
-              href="/contact"
-              className="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white text-xs font-semibold shadow-lg shadow-blue-500/20 transition-all transform hover:scale-105 active:scale-95"
-            >
+          <div className="flex items-center gap-2">
+            <Link href="/contact" className="btn btn-sweep btn-sm hidden sm:inline-flex">
               Get Free Quote
+              <ArrowRight className="h-4 w-4" />
             </Link>
-
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-300 hover:text-white"
+              className="rounded-full bg-paper-2 p-2.5 text-ink lg:hidden"
               aria-label="Toggle Navigation Menu"
+              aria-expanded={isMobileMenuOpen}
             >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
 
         {/* Mobile Navigation Drawer */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden glass-panel border-b border-slate-800 px-4 py-6 mt-3 max-h-[85vh] overflow-y-auto animate-fadeIn">
-            <div className="flex flex-col space-y-2">
+          <div className="glass rise mx-auto mt-2 max-h-[80vh] max-w-page overflow-y-auto rounded-3xl p-4 lg:hidden">
+            <div className="flex flex-col gap-1">
               {navLinks.map((link) => (
                 <div key={link.name}>
                   <Link
                     href={link.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:text-white hover:bg-slate-800"
+                    className={`block rounded-2xl px-4 py-3 text-base font-medium ${isActive(link.href) ? "bg-paper-2 text-ink" : "text-ink/75 hover:bg-paper-2"}`}
                   >
                     {link.name}
                   </Link>
 
                   {link.hasDropdown === "services" && (
-                    <div className="pl-4 pr-2 py-1 space-y-1">
+                    <div className="space-y-0.5 py-1 pl-4 pr-2">
                       {SERVICES_DATA.map((srv) => (
                         <Link
                           key={srv.id}
                           href={`/services/${srv.slug}`}
                           onClick={() => setIsMobileMenuOpen(false)}
-                          className="flex items-center space-x-2 py-2 px-3 rounded-lg text-xs text-slate-400 hover:text-cyan-400 hover:bg-slate-800/50"
+                          className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-ink/60 hover:bg-paper-2 hover:text-ink"
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                           <span>{srv.title}</span>
                         </Link>
                       ))}
@@ -309,13 +251,13 @@ export function Navbar() {
                   )}
 
                   {link.hasDropdown === "products" && (
-                    <div className="pl-4 pr-2 py-1 space-y-1.5">
+                    <div className="space-y-1 py-1 pl-4 pr-2">
                       {PRODUCTS_DATA.map((prod) => (
-                        <div key={prod.id} className="flex items-center justify-between py-1.5 px-3 rounded-lg bg-slate-900/50">
+                        <div key={prod.id} className="flex items-center justify-between rounded-xl bg-paper-2 px-3 py-2">
                           <Link
                             href={`/products/${prod.slug}`}
                             onClick={() => setIsMobileMenuOpen(false)}
-                            className="text-xs text-cyan-300 font-semibold hover:underline"
+                            className="text-sm font-semibold text-ink"
                           >
                             {prod.name}
                           </Link>
@@ -323,10 +265,10 @@ export function Navbar() {
                             href={prod.externalUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-[10px] text-slate-400 flex items-center space-x-1 hover:text-white"
+                            className="flex items-center gap-1 text-xs text-ink/55 hover:text-accent"
                           >
                             <span>Launch</span>
-                            <ExternalLink className="w-3 h-3" />
+                            <ExternalLink className="h-3 w-3" />
                           </a>
                         </div>
                       ))}
@@ -335,12 +277,8 @@ export function Navbar() {
                 </div>
               ))}
 
-              <div className="pt-4 border-t border-slate-800">
-                <Link
-                  href="/contact"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="block text-center w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold text-sm shadow-md"
-                >
+              <div className="border-t border-ink/10 pt-4">
+                <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)} className="btn btn-dark w-full">
                   Get Free Consultation
                 </Link>
               </div>
@@ -349,7 +287,6 @@ export function Navbar() {
         )}
       </header>
 
-      {/* Quick Consultation Modal */}
       <QuickConsultModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </>
   );

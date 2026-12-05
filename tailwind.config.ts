@@ -1,7 +1,8 @@
 import type { Config } from "tailwindcss";
 
+const c = (v: string) => `rgb(var(--${v}) / <alpha-value>)`;
+
 const config: Config = {
-  darkMode: ["class"],
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -10,64 +11,36 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: {
-          DEFAULT: "#2563EB",
-          hover: "#1D4ED8",
-          light: "#60A5FA",
-        },
-        secondary: {
-          DEFAULT: "#7C3AED",
-          hover: "#6D28D9",
-          light: "#A78BFA",
-        },
-        accent: {
-          DEFAULT: "#06B6D4",
-          hover: "#0891B2",
-          light: "#22D3EE",
-        },
-        darkBg: "#0F172A",
-        surface: {
-          DEFAULT: "#1E293B",
-          border: "#334155",
-          glass: "rgba(30, 41, 59, 0.7)",
-        },
-        heading: "#F8FAFC",
-        bodyText: "#CBD5E1",
-        mutedText: "#94A3B8",
-        success: "#22C55E",
+        ink: c("ink"),
+        paper: { DEFAULT: c("paper"), 2: c("paper-2") },
+        white: c("white"),
+        accent: { DEFAULT: c("accent"), deep: c("accent-deep"), hover: c("accent-deep"), light: c("accent") },
+        success: c("success"),
+        danger: c("danger"),
+        star: c("star"),
+        // Legacy names used by the original components, mapped onto the light system
+        primary: { DEFAULT: c("accent"), hover: c("accent-deep"), light: c("accent") },
+        secondary: { DEFAULT: c("accent"), hover: c("accent-deep"), light: c("accent") },
+        darkBg: c("paper"),
+        surface: { DEFAULT: c("white"), border: c("ink"), glass: c("white") },
+        heading: c("ink"),
+        bodyText: c("ink"),
+        mutedText: c("ink"),
       },
       fontFamily: {
-        heading: ["var(--font-space-grotesk)", "sans-serif"],
-        sans: ["var(--font-inter)", "sans-serif"],
+        heading: ["var(--font-ui)"],
+        sans: ["var(--font-ui)"],
+        mono: ["var(--font-mono-ui)"],
       },
+      maxWidth: { page: "1200px" },
+      boxShadow: {
+        float: "var(--shadow-float)",
+        lift: "var(--shadow-lift)",
+      },
+      transitionTimingFunction: { out: "cubic-bezier(0.16, 1, 0.3, 1)" },
       animation: {
-        "marquee-left": "marqueeLeft 25s linear infinite",
-        "marquee-right": "marqueeRight 25s linear infinite",
-        "float": "float 6s ease-in-out infinite",
-        "pulse-glow": "pulseGlow 4s ease-in-out infinite",
-        "gradient-shift": "gradientShift 8s ease infinite",
-      },
-      keyframes: {
-        marqueeLeft: {
-          "0%": { transform: "translateX(0%)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-        marqueeRight: {
-          "0%": { transform: "translateX(-50%)" },
-          "100%": { transform: "translateX(0%)" },
-        },
-        float: {
-          "0%, 100%": { transform: "translateY(0px) rotate(0deg)" },
-          "50%": { transform: "translateY(-15px) rotate(2deg)" },
-        },
-        pulseGlow: {
-          "0%, 100%": { opacity: "0.4", transform: "scale(1)" },
-          "50%": { opacity: "0.8", transform: "scale(1.05)" },
-        },
-        gradientShift: {
-          "0%, 100%": { "background-position": "0% 50%" },
-          "50%": { "background-position": "100% 50%" },
-        },
+        "marquee-left": "marquee 40s linear infinite",
+        "marquee-right": "marquee 40s linear infinite reverse",
       },
     },
   },

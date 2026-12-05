@@ -31,24 +31,24 @@ export function FaqContent() {
       />
       {/* Hero & Search */}
       <section className="text-center max-w-4xl mx-auto px-4 space-y-6">
-        <div className="inline-flex items-center space-x-2 text-xs font-bold text-cyan-400 uppercase tracking-widest bg-cyan-500/10 px-4 py-2 rounded-full border border-cyan-500/20">
+        <div className="inline-flex items-center space-x-2 text-xs font-bold text-accent uppercase tracking-widest bg-accent/10 px-4 py-2 rounded-full border border-accent/25">
           <HelpCircle className="w-4 h-4" />
           <span>Knowledge Center</span>
         </div>
 
-        <h1 className="text-4xl sm:text-6xl font-extrabold font-heading text-white tracking-tight">
+        <h1 className="text-4xl sm:text-6xl font-bold font-heading text-ink tracking-tight">
           Frequently Asked <span className="gradient-text-cyan-blue">Questions.</span>
         </h1>
 
         <div className="max-w-xl mx-auto space-y-4">
           <div className="relative">
-            <Search className="absolute left-4 top-3.5 w-5 h-5 text-slate-400" />
+            <Search className="absolute left-4 top-3.5 w-5 h-5 text-ink/60" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search questions or keywords..."
-              className="w-full pl-12 pr-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500"
+              className="w-full pl-12 pr-4 py-3 rounded-xl bg-white border border-ink/10 text-ink placeholder:text-ink/40 text-sm focus:outline-none focus:border-accent/50"
             />
           </div>
 
@@ -57,10 +57,10 @@ export function FaqContent() {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+                className={`px-4 py-2 rounded-xl text-xs font-semibold transition-[color,background-color,border-color,transform,opacity,box-shadow] ${
                   activeCategory === cat
-                    ? "bg-blue-600 text-white shadow-lg shadow-blue-500/25"
-                    : "bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800"
+                    ? "bg-ink text-white shadow-lg "
+                    : "bg-white text-ink/60 hover:text-ink hover:bg-paper-2"
                 }`}
               >
                 {cat}
@@ -77,25 +77,25 @@ export function FaqContent() {
           return (
             <div
               key={faq.id}
-              className="rounded-2xl glass-panel border border-slate-800 overflow-hidden transition-colors"
+              className="rounded-2xl glass-panel border border-ink/10 overflow-hidden transition-colors"
             >
               <button
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
                 aria-expanded={isOpen}
                 className="w-full p-6 text-left flex items-center justify-between space-x-4 focus:outline-none"
               >
-                <span className="text-base sm:text-lg font-bold font-heading text-white hover:text-blue-400 transition-colors">
+                <span className="text-base sm:text-lg font-bold font-heading text-ink hover:text-accent transition-colors">
                   {faq.question}
                 </span>
                 <ChevronDown
-                  className={`w-5 h-5 text-cyan-400 shrink-0 transition-transform duration-300 ${
+                  className={`w-5 h-5 text-accent shrink-0 transition-transform duration-300 ${
                     isOpen ? "rotate-180" : ""
                   }`}
                 />
               </button>
 
               <div
-                className={`px-6 pb-6 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/80 pt-4 ${
+                className={`px-6 pb-6 text-xs sm:text-sm text-ink/75 leading-relaxed border-t border-ink/10 pt-4 ${
                   isOpen ? "block" : "hidden"
                 }`}
               >

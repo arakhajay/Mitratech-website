@@ -2,9 +2,10 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, HelpCircle, ArrowRight } from "lucide-react";
+import { ChevronDown, HelpCircle, ArrowRight, MessageCircleQuestion } from "lucide-react";
 import { FAQ_ITEMS } from "@/constants/faqData";
 import { getFAQSchema } from "@/lib/jsonld";
+import { Band, SectionHead } from "@/components/ui/section";
 
 export function FaqPreview() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -12,77 +13,63 @@ export function FaqPreview() {
   const previewFaqs = FAQ_ITEMS.slice(0, 5);
   const faqSchema = getFAQSchema(previewFaqs);
 
-  const toggle = (idx: number) => {
-    setOpenIndex(openIndex === idx ? null : idx);
-  };
-
   return (
-    <section className="py-20 bg-slate-950/60 relative">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+    <Band tone="paper-2">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <SectionHead
+        label="Got Questions?"
+        icon={<HelpCircle className="h-3.5 w-3.5 text-accent" />}
+        title="Frequently Asked"
+        accent="Questions."
       />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Header */}
-        <div className="text-center space-y-4">
-          <div className="inline-flex items-center space-x-2 text-xs font-bold text-cyan-400 uppercase tracking-widest bg-cyan-500/10 px-3.5 py-1.5 rounded-full border border-cyan-500/20">
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>Got Questions?</span>
-          </div>
 
-          <h2 className="text-3xl sm:text-5xl font-extrabold font-heading text-white tracking-tight">
-            Frequently Asked <span className="gradient-text-cyan-blue">Questions.</span>
-          </h2>
-        </div>
-
-        {/* Accordion List - Always rendered in DOM for SEO crawlers */}
-        <div className="space-y-4">
-          {previewFaqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={faq.id}
-                className="rounded-2xl glass-panel border border-slate-800 overflow-hidden transition-colors"
-              >
-                <button
-                  onClick={() => toggle(idx)}
-                  aria-expanded={isOpen}
-                  className="w-full p-6 text-left flex items-center justify-between space-x-4 focus:outline-none"
-                >
-                  <span className="text-base sm:text-lg font-bold font-heading text-white hover:text-blue-400 transition-colors">
-                    {faq.question}
-                  </span>
-                  <ChevronDown
-                    className={`w-5 h-5 text-cyan-400 shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-
-                {/* Always present in HTML DOM, styled with CSS for visibility */}
-                <div
-                  className={`px-6 pb-6 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/80 pt-4 ${
-                    isOpen ? "block" : "hidden"
-                  }`}
-                >
-                  {faq.answer}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* View All FAQs link */}
-        <div className="text-center pt-4">
-          <Link
-            href="/faq"
-            className="inline-flex items-center space-x-2 text-xs font-bold text-cyan-400 hover:text-blue-400 transition-colors"
-          >
-            <span>View All Frequently Asked Questions</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
+      <div className="mx-auto mt-12 max-w-3xl space-y-3">
+        {previewFaqs.map((faq, idx) => (
+          <FaqCard
+            key={faq.id}
+            question={faq.question}
+            answer={faq.answer}
+            isOpen={openIndex === idx}
+            onToggle={() => setOpenIndex(openIndex === idx ? null : idx)}
+            index={idx}
+          />
+        ))}
       </div>
-    </section>
+
+      <div className="reveal mt-10 text-center">
+        <Link href="/faq" className="btn btn-ghost">
+          <span>View All Frequently Asked Questions</span>
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+    </Band>
+  );
+}
+
+/* Shared FAQ card: answer always in the DOM for crawlers, shown when open. */
+export function FaqCard({
+  question,
+  answer,
+  isOpen,
+  onToggle,
+  index = 0,
+}: {
+  question: string;
+  answer: string;
+  isOpen: boolean;
+  onToggle: () => void;
+  index?: number;
+}) {
+  return (
+    <div className={`card reveal overflow-hidden ${isOpen ? "shadow-lift" : ""}`} style={{ ["--i" as string]: index % 3 }}>
+      <button onClick={onToggle} aria-expanded={isOpen} className="flex w-full items-center gap-4 p-5 text-left sm:p-6">
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 ${isOpen ? "bg-accent/10 text-accent" : "bg-paper-2 text-ink/50"}`}>
+          <MessageCircleQuestion className="h-4 w-4" />
+        </span>
+        <span className="flex-1 text-[15px] font-bold text-ink sm:text-base">{question}</span>
+        <ChevronDown className={`h-5 w-5 shrink-0 text-ink/40 transition-transform duration-300 ${isOpen ? "rotate-180 text-accent" : ""}`} />
+      </button>
+      <div className={`px-5 pb-6 pl-[4.25rem] text-sm leading-relaxed text-ink/70 sm:px-6 sm:pl-[4.75rem] ${isOpen ? "block" : "hidden"}`}>{answer}</div>
+    </div>
   );
 }
