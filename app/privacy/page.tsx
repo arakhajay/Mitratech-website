@@ -22,10 +22,10 @@ export default function PrivacyPage() {
     <div className="max-w-4xl mx-auto px-4 py-16 space-y-8">
       <div className="space-y-2">
         <h1 className="text-3xl sm:text-4xl font-bold font-heading text-ink">Privacy Policy</h1>
-        <p className="text-xs text-ink/60">Effective Date: February 2026</p>
+        <p className="text-xs text-ink/70">Effective Date: February 2026</p>
       </div>
 
-      <div className="prose max-w-none text-ink/75 space-y-6 text-sm leading-relaxed">
+      <div className="prose max-w-none text-ink/80 space-y-6 text-sm leading-relaxed">
         <p>
           At <strong>Mitratech Services (OPC) Pvt Ltd</strong> ("MitraTech", "we", "us", "our"), registered at <strong>Handewadi, Hadapsar, Pune, Maharashtra 411028, India</strong>, protecting your privacy and personal data is a primary commitment. This Privacy Policy governs our collection, processing, and storage practices across our website (<a href="https://www.mitratechservices.in" className="text-accent hover:underline">www.mitratechservices.in</a>) and our software engineering services in compliance with India’s Digital Personal Data Protection (DPDP) Act and international data privacy benchmarks.
         </p>
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         <p>
           When you interact with our website, request project proposals, or contact our support team, we collect information you voluntarily provide:
         </p>
-        <ul className="list-disc pl-5 space-y-1 text-ink/75">
+        <ul className="list-disc pl-5 space-y-1 text-ink/80">
           <li><strong>Contact Details:</strong> Full name, business email address, telephone number, and company name.</li>
           <li><strong>Project Specifications:</strong> Technical requirements, target budgets, timelines, and message notes.</li>
           <li><strong>Technical Metadata:</strong> Browser type, operating system, IP address, and anonymized user interaction logs to monitor site performance and security.</li>
@@ -44,7 +44,7 @@ export default function PrivacyPage() {
         <p>
           The information collected is used strictly for legitimate commercial and technical purposes:
         </p>
-        <ul className="list-disc pl-5 space-y-1 text-ink/75">
+        <ul className="list-disc pl-5 space-y-1 text-ink/80">
           <li>Evaluating project feasibility and preparing formal design/engineering proposals.</li>
           <li>Delivering customer support, milestone notifications, and contract administration.</li>
           <li>Maintaining website security and preventing fraudulent or malicious form submissions.</li>
@@ -70,7 +70,7 @@ export default function PrivacyPage() {
         <p>
           For privacy inquiries, data deletion requests, or DPDP compliance questions, please contact:
         </p>
-        <div className="p-4 rounded-xl glass-panel border border-ink/10 text-xs space-y-1 text-ink/75">
+        <div className="p-4 rounded-xl glass-panel border border-ink/10 text-xs space-y-1 text-ink/80">
           <p className="font-bold text-ink">Mitratech Services (OPC) Pvt Ltd</p>
           <p>Attn: Privacy & Grievance Officer</p>
           <p>Handewadi, Hadapsar, Pune, Maharashtra 411028, India</p>

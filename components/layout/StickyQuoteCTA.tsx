@@ -10,13 +10,13 @@ export function StickyQuoteCTA() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 600) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      // Show after the hero, and step aside once the footer is on screen so it never covers it.
+      const footer = document.querySelector("footer");
+      const footerInView = footer ? footer.getBoundingClientRect().top < window.innerHeight - 40 : false;
+      setIsVisible(window.scrollY > 600 && !footerInView);
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -30,7 +30,7 @@ export function StickyQuoteCTA() {
         </div>
         <div className="flex flex-col">
           <span className="text-xs font-bold text-ink">Have a Project in Mind?</span>
-          <span className="text-[11px] text-ink/60">Get a free proposal & estimate in 24h</span>
+          <span className="text-[11px] text-ink/70">Get a free proposal & estimate in 24h</span>
         </div>
         <button
           onClick={() => setIsModalOpen(true)}

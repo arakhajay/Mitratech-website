@@ -120,7 +120,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 relative z-10">
           {/* Breadcrumb Navigation */}
-          <div className="flex items-center space-x-2 text-xs text-ink/60">
+          <div className="flex items-center space-x-2 text-xs text-ink/70">
             <Link href="/" className="hover:text-ink transition-colors">Home</Link>
             <span>/</span>
             <Link href="/products" className="hover:text-ink transition-colors">Products</Link>
@@ -144,7 +144,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 {product.tagline}
               </p>
 
-              <p className="text-ink/75 text-base leading-relaxed">
+              <p className="text-ink/80 text-base leading-relaxed">
                 {product.fullDescription}
               </p>
 
@@ -174,7 +174,7 @@ export default async function ProductDetailPage({ params }: Props) {
               {/* Key Highlights Checklist */}
               <div className="pt-4 space-y-2 border-t border-ink/10">
                 {product.keyHighlights.map((hl, idx) => (
-                  <div key={idx} className="flex items-center space-x-2.5 text-xs text-ink/75">
+                  <div key={idx} className="flex items-center space-x-2.5 text-xs text-ink/80">
                     <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
                     <span>{hl}</span>
                   </div>
@@ -214,7 +214,7 @@ export default async function ProductDetailPage({ params }: Props) {
             {product.stats.map((st, i) => (
               <div key={i} className="space-y-1">
                 <div data-count className="text-3xl font-bold text-accent font-heading">{st.value}</div>
-                <div className="text-xs text-ink/60 font-medium">{st.label}</div>
+                <div className="text-xs text-ink/70 font-medium">{st.label}</div>
               </div>
             ))}
           </div>
@@ -224,7 +224,7 @@ export default async function ProductDetailPage({ params }: Props) {
             <div className="text-center max-w-2xl mx-auto space-y-3">
               <div className="text-xs font-bold text-accent uppercase tracking-widest">Architectural Features</div>
               <h2 className="text-3xl font-bold font-heading text-ink">Engineered for High Performance</h2>
-              <p className="text-sm text-ink/60">Discover how {product.name} solves complex business challenges through cutting-edge software architecture.</p>
+              <p className="text-sm text-ink/70">Discover how {product.name} solves complex business challenges through cutting-edge software architecture.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -239,7 +239,7 @@ export default async function ProductDetailPage({ params }: Props) {
                   <h3 className="text-lg font-bold font-heading text-ink group-hover:text-accent transition-colors">
                     {feat.title}
                   </h3>
-                  <p className="text-xs text-ink/75 leading-relaxed">
+                  <p className="text-xs text-ink/80 leading-relaxed">
                     {feat.description}
                   </p>
                 </div>
@@ -253,14 +253,14 @@ export default async function ProductDetailPage({ params }: Props) {
               <div className="space-y-2">
                 <div className="text-xs font-bold text-accent uppercase tracking-widest">Ecosystem Compatibility</div>
                 <h3 className="text-2xl font-bold font-heading text-ink">Deploy Across All Your Tools</h3>
-                <p className="text-xs text-ink/60 max-w-xl mx-auto">Seamlessly connect Zivox Agent with your existing messaging apps, CRMs, and store platforms.</p>
+                <p className="text-xs text-ink/70 max-w-xl mx-auto">Seamlessly connect Zivox Agent with your existing messaging apps, CRMs, and store platforms.</p>
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-3">
                 {product.integrations.map((tool) => (
                   <span
                     key={tool}
-                    className="px-4 py-2 rounded-xl bg-white border border-ink/10 text-xs font-semibold text-ink/75 hover:text-accent hover:border-accent/50 transition-[color,background-color,border-color,transform,opacity,box-shadow]"
+                    className="px-4 py-2 rounded-xl bg-white border border-ink/10 text-xs font-semibold text-ink/80 hover:text-accent hover:border-accent/50 transition-[color,background-color,border-color,transform,opacity,box-shadow]"
                   >
                     ⚡ {tool}
                   </span>
@@ -275,7 +275,7 @@ export default async function ProductDetailPage({ params }: Props) {
               <div className="text-center max-w-2xl mx-auto space-y-3">
                 <div className="text-xs font-bold text-accent uppercase tracking-widest">Transparent Pricing</div>
                 <h2 className="text-3xl font-bold font-heading text-ink">Select Your Plan</h2>
-                <p className="text-sm text-ink/60">Start with a 7-day free trial. Cancel anytime with zero commitments.</p>
+                <p className="text-sm text-ink/70">Start with a 7-day free trial. Cancel anytime with zero commitments.</p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -297,17 +297,17 @@ export default async function ProductDetailPage({ params }: Props) {
                     <div className="space-y-4">
                       <div>
                         <h3 className="text-lg font-bold text-ink">{tier.name}</h3>
-                        <p className="text-xs text-ink/60 mt-1">{tier.description}</p>
+                        <p className="text-xs text-ink/70 mt-1">{tier.description}</p>
                       </div>
 
                       <div className="flex items-baseline space-x-1">
                         <span className="text-3xl font-bold text-ink font-heading">{tier.price}</span>
-                        {tier.period && <span className="text-xs text-ink/60">{tier.period}</span>}
+                        {tier.period && <span className="text-xs text-ink/70">{tier.period}</span>}
                       </div>
 
                       <ul className="space-y-2 pt-2 border-t border-ink/10 text-xs">
                         {tier.highlights.map((hl, i) => (
-                          <li key={i} className="flex items-center space-x-2 text-ink/75">
+                          <li key={i} className="flex items-center space-x-2 text-ink/80">
                             <Check className="w-3.5 h-3.5 text-accent shrink-0" />
                             <span>{hl}</span>
                           </li>
@@ -345,7 +345,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 <h3 className="text-xl font-bold font-heading text-ink">
                   {relatedBlog.title}
                 </h3>
-                <p className="text-xs text-ink/60 max-w-2xl leading-relaxed">
+                <p className="text-xs text-ink/70 max-w-2xl leading-relaxed">
                   {relatedBlog.excerpt}
                 </p>
               </div>
@@ -367,7 +367,7 @@ export default async function ProductDetailPage({ params }: Props) {
               <h2 className="text-3xl font-bold font-heading text-ink">
                 Ready to transform your business with {product.name}?
               </h2>
-              <p className="text-sm text-ink/75">
+              <p className="text-sm text-ink/80">
                 Launch the official product web application now or contact MitraTech engineers for custom integrations.
               </p>
             </div>

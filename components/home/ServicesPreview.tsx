@@ -38,15 +38,15 @@ export function ServicesPreview() {
                 }`}
               >
                 <div className="flex min-w-0 items-center gap-3.5">
-                  <span className={`icon-tile shrink-0 ${isActive ? "" : "!bg-white !text-ink/50"}`}>
+                  <span className={`icon-tile shrink-0 ${isActive ? "" : "!bg-white !text-ink/60"}`}>
                     <Icon className="h-5 w-5" />
                   </span>
                   <div className="min-w-0">
                     <div className="truncate text-[15px] font-bold text-ink">{service.title}</div>
-                    <div className="mt-0.5 font-mono text-[11px] text-ink/50">From {service.pricingStarting}</div>
+                    <div className="mt-0.5 font-mono text-[11px] text-ink/60">From {service.pricingStarting}</div>
                   </div>
                 </div>
-                <ChevronRight className={`h-4 w-4 shrink-0 transition-transform duration-300 ${isActive ? "translate-x-1 text-accent" : "text-ink/30"}`} />
+                <ChevronRight className={`h-4 w-4 shrink-0 transition-transform duration-300 ${isActive ? "translate-x-1 text-accent" : "text-ink/50"}`} />
               </button>
             );
           })}
@@ -64,7 +64,7 @@ export function ServicesPreview() {
               </span>
             </div>
 
-            <p className="mt-6 leading-relaxed text-ink/70">{activeService.fullDescription}</p>
+            <p className="mt-6 leading-relaxed text-ink/80">{activeService.fullDescription}</p>
 
             <div className="mt-6">
               <span className="kicker">Key Deliverables:</span>
@@ -82,7 +82,7 @@ export function ServicesPreview() {
               <span className="kicker">Production Stack:</span>
               <div className="mt-3 flex flex-wrap gap-2">
                 {activeService.techStack.map((tech, idx) => (
-                  <span key={idx} className="rounded-full border border-ink/10 bg-white px-3 py-1 font-mono text-xs text-ink/70">
+                  <span key={idx} className="rounded-full border border-ink/10 bg-white px-3 py-1 font-mono text-xs text-ink/80">
                     {tech.name}
                   </span>
                 ))}
@@ -95,7 +95,7 @@ export function ServicesPreview() {
               <span>View Full Service Architecture & Pricing</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link href="/contact" className="group flex items-center gap-1.5 text-sm font-semibold text-ink/60 transition-colors duration-200 hover:text-ink">
+            <Link href="/contact" className="group flex items-center gap-1.5 text-sm font-semibold text-ink/70 transition-colors duration-200 hover:text-ink">
               <span>Request Discovery Call</span>
               <ArrowRight className="h-4 w-4 text-accent" />
             </Link>

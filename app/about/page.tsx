@@ -43,7 +43,7 @@ export default function AboutPage() {
           <span className="gradient-text-blue-purple">Empower Growth.</span>
         </h1>
 
-        <p className="text-ink/75 text-base sm:text-xl leading-relaxed">
+        <p className="text-ink/80 text-base sm:text-xl leading-relaxed">
           {COMPANY_INFO.aboutLong}
         </p>
       </section>
@@ -60,7 +60,7 @@ export default function AboutPage() {
               </div>
               <h3 className="text-xl font-bold font-heading text-ink mt-4">{COMPANY_INFO.founder}</h3>
               <p className="text-xs text-accent font-semibold">{COMPANY_INFO.founderRole}</p>
-              <div className="flex items-center space-x-1 text-ink/60 text-xs mt-2">
+              <div className="flex items-center space-x-1 text-ink/70 text-xs mt-2">
                 <MapPin className="w-3.5 h-3.5 text-accent" />
                 <span>Pune, Maharashtra, India</span>
               </div>
@@ -68,17 +68,17 @@ export default function AboutPage() {
 
             <div className="md:col-span-8 space-y-4">
               <h4 className="text-lg font-bold font-heading text-ink">Leadership Commitment</h4>
-              <p className="text-sm text-ink/75 leading-relaxed">
+              <p className="text-sm text-ink/80 leading-relaxed">
                 Under the technical direction of Ajay Arakh, Mitratech Services (OPC) Pvt Ltd is structured around engineering integrity, transparent client partnerships, and measurable performance standards. We eliminate unnecessary agency layers to deliver direct access to experienced developers and UI/UX designers.
               </p>
               <div className="grid grid-cols-2 gap-3 pt-2">
                 <div className="p-3 rounded-xl bg-white border border-ink/10 text-xs">
                   <span className="font-bold text-ink block">Registered OPC Entity</span>
-                  <span className="text-ink/60 text-[11px]">Govt. of India Recognized</span>
+                  <span className="text-ink/70 text-[11px]">Govt. of India Recognized</span>
                 </div>
                 <div className="p-3 rounded-xl bg-white border border-ink/10 text-xs">
                   <span className="font-bold text-ink block">Direct Technical SLA</span>
-                  <span className="text-ink/60 text-[11px]">24/7 Dedicated Support</span>
+                  <span className="text-ink/70 text-[11px]">24/7 Dedicated Support</span>
                 </div>
               </div>
             </div>
@@ -90,7 +90,7 @@ export default function AboutPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center max-w-2xl mx-auto">
           <h2 className="text-3xl font-bold font-heading text-ink">Our Core Principles</h2>
-          <p className="text-ink/60 text-sm mt-2">Guided by technical excellence, transparent communication, and measurable client results.</p>
+          <p className="text-ink/70 text-sm mt-2">Guided by technical excellence, transparent communication, and measurable client results.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -100,7 +100,7 @@ export default function AboutPage() {
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <h3 className="text-lg font-bold font-heading text-ink">{val.title}</h3>
-              <p className="text-xs text-ink/60 leading-relaxed">{val.description}</p>
+              <p className="text-xs text-ink/70 leading-relaxed">{val.description}</p>
             </div>
           ))}
         </div>
@@ -110,7 +110,7 @@ export default function AboutPage() {
       <section className="max-w-5xl mx-auto px-4 space-y-12 bg-white py-16 rounded-3xl border border-ink/10">
         <div className="text-center space-y-3">
           <h2 className="text-3xl font-bold font-heading text-ink">Our Journey</h2>
-          <p className="text-ink/60 text-sm">Key milestones in our evolution as an enterprise digital engineering studio.</p>
+          <p className="text-ink/70 text-sm">Key milestones in our evolution as an enterprise digital engineering studio.</p>
         </div>
 
         <div className="space-y-6">
@@ -121,7 +121,7 @@ export default function AboutPage() {
               </div>
               <div>
                 <h4 className="text-base font-bold font-heading text-ink">{item.title}</h4>
-                <p className="text-xs text-ink/60 mt-1">{item.description}</p>
+                <p className="text-xs text-ink/70 mt-1">{item.description}</p>
               </div>
             </div>
           ))}

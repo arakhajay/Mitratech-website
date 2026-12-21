@@ -51,15 +51,15 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
       </h4>
     ),
     p: ({ children }) => (
-      <p className="text-ink/75 leading-relaxed mb-4">{children}</p>
+      <p className="text-ink/80 leading-relaxed mb-4">{children}</p>
     ),
     ul: ({ children }) => (
-      <ul className="list-disc list-inside space-y-2 text-ink/75 mb-4 ml-4">
+      <ul className="list-disc list-inside space-y-2 text-ink/80 mb-4 ml-4">
         {children}
       </ul>
     ),
     ol: ({ children }) => (
-      <ol className="list-decimal list-inside space-y-2 text-ink/75 mb-4 ml-4">
+      <ol className="list-decimal list-inside space-y-2 text-ink/80 mb-4 ml-4">
         {children}
       </ol>
     ),
@@ -72,7 +72,7 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
       );
     },
     blockquote: ({ children }) => (
-      <blockquote className="border-l-4 border-accent/25 pl-4 italic text-ink/60 my-4">
+      <blockquote className="border-l-4 border-accent/25 pl-4 italic text-ink/70 my-4">
         {children}
       </blockquote>
     ),

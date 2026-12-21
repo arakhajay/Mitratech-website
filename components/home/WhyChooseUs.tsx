@@ -46,7 +46,7 @@ export function WhyChooseUs() {
         {COMPANY_INFO.stats.map((stat, idx) => (
           <div key={idx} className={`p-8 text-center ${idx % 2 ? "border-l" : ""} ${idx > 1 ? "border-t lg:border-t-0" : ""} ${idx === 2 ? "lg:border-l" : ""} border-ink/10`}>
             <div className="text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl">{stat.value}</div>
-            <p className="mt-2 text-sm font-medium text-ink/55">{stat.label}</p>
+            <p className="mt-2 text-sm font-medium text-ink/65">{stat.label}</p>
           </div>
         ))}
       </div>
@@ -64,7 +64,7 @@ export function WhyChooseUs() {
 
           <div className="card reveal mt-8 p-6">
             <div className="font-bold text-ink">The MitraTech Guarantee</div>
-            <ul className="mt-4 space-y-3 text-sm text-ink/75">
+            <ul className="mt-4 space-y-3 text-sm text-ink/80">
               {["Full source code & Figma asset handover", "Sub-second page speeds & SEO-ready structure", "Direct WhatsApp & Slack engineering support"].map((g) => (
                 <li key={g} className="flex items-start gap-2.5">
                   <Check tone="success" />
@@ -84,7 +84,7 @@ export function WhyChooseUs() {
                   <IconComp className="h-5 w-5" />
                 </span>
                 <h3 className="mt-4 text-lg font-bold tracking-tight">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink/60">{item.desc}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink/70">{item.desc}</p>
               </div>
             );
           })}

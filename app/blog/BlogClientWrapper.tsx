@@ -38,20 +38,20 @@ export function BlogClientWrapper({ initialPosts }: Props) {
           Software & Digital Marketing <span className="gradient-text-blue-purple">Articles.</span>
         </h1>
 
-        <p className="text-ink/75 text-base sm:text-lg max-w-xl mx-auto">
+        <p className="text-ink/80 text-base sm:text-lg max-w-xl mx-auto">
           In-depth guides on Next.js performance, UI/UX glassmorphism, Google Ads CPA optimization, and SaaS architecture.
         </p>
 
         {/* Search Bar & Category Pills */}
         <div className="max-w-xl mx-auto space-y-4">
           <div className="relative">
-            <Search className="absolute left-4 top-3.5 w-5 h-5 text-ink/60" />
+            <Search className="absolute left-4 top-3.5 w-5 h-5 text-ink/70" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search articles by title or keyword..."
-              className="w-full pl-12 pr-4 py-3 rounded-xl bg-white border border-ink/10 text-ink placeholder:text-ink/40 text-sm focus:outline-none focus:border-accent/50"
+              className="w-full pl-12 pr-4 py-3 rounded-xl bg-white border border-ink/10 text-ink placeholder:text-ink/55 text-sm focus:outline-none focus:border-accent/50"
             />
           </div>
 
@@ -63,7 +63,7 @@ export function BlogClientWrapper({ initialPosts }: Props) {
                 className={`px-4 py-2 rounded-xl text-xs font-semibold transition-[color,background-color,border-color,transform,opacity,box-shadow] ${
                   activeCategory === cat
                     ? "bg-ink text-white shadow-lg "
-                    : "bg-white text-ink/60 hover:text-ink hover:bg-paper-2"
+                    : "bg-white text-ink/70 hover:text-ink hover:bg-paper-2"
                 }`}
               >
                 {cat}
@@ -76,7 +76,7 @@ export function BlogClientWrapper({ initialPosts }: Props) {
       {/* Blog Cards Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {filteredPosts.length === 0 ? (
-          <div className="text-center text-ink/60 py-12">No posts found</div>
+          <div className="text-center text-ink/70 py-12">No posts found</div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredPosts.map((post) => (
@@ -98,7 +98,7 @@ export function BlogClientWrapper({ initialPosts }: Props) {
                   </div>
 
                   <div className="p-6 space-y-3">
-                    <div className="flex items-center space-x-3 text-xs text-ink/60">
+                    <div className="flex items-center space-x-3 text-xs text-ink/70">
                       <span className="flex items-center space-x-1">
                         <Clock className="w-3.5 h-3.5 text-accent" />
                         <span>{post.readTime}</span>
@@ -111,7 +111,7 @@ export function BlogClientWrapper({ initialPosts }: Props) {
                       {post.title}
                     </h2>
 
-                    <p className="text-xs text-ink/60 leading-relaxed line-clamp-3">
+                    <p className="text-xs text-ink/70 leading-relaxed line-clamp-3">
                       {post.excerpt}
                     </p>
                   </div>
@@ -122,7 +122,7 @@ export function BlogClientWrapper({ initialPosts }: Props) {
                     <div className="relative w-7 h-7 rounded-full overflow-hidden">
                       <Image src={post.author.avatar} alt={post.author.name} fill className="object-cover" />
                     </div>
-                    <span className="text-xs font-medium text-ink/75">{post.author.name}</span>
+                    <span className="text-xs font-medium text-ink/80">{post.author.name}</span>
                   </div>
 
                   <Link

@@ -79,7 +79,7 @@ export function Hero() {
             </Link>
           </div>
 
-          <ul className="rise mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-ink/70" style={{ ["--i" as string]: 9 }}>
+          <ul className="rise mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-ink/80" style={{ ["--i" as string]: 9 }}>
             {chips.map((c) => (
               <li key={c} className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-accent" />

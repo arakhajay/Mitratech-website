@@ -22,10 +22,10 @@ export default function TermsPage() {
     <div className="max-w-4xl mx-auto px-4 py-16 space-y-8">
       <div className="space-y-2">
         <h1 className="text-3xl sm:text-4xl font-bold font-heading text-ink">Terms & Conditions</h1>
-        <p className="text-xs text-ink/60">Effective Date: February 2026</p>
+        <p className="text-xs text-ink/70">Effective Date: February 2026</p>
       </div>
 
-      <div className="prose max-w-none text-ink/75 space-y-6 text-sm leading-relaxed">
+      <div className="prose max-w-none text-ink/80 space-y-6 text-sm leading-relaxed">
         <p>
           These Terms and Conditions constitute a legally binding agreement between you (whether individually or on behalf of an enterprise) and <strong>Mitratech Services (OPC) Pvt Ltd</strong> ("MitraTech", "we", "us"), regarding your access to and use of <a href="https://www.mitratechservices.in" className="text-accent hover:underline">www.mitratechservices.in</a> and our software development and digital marketing services.
         </p>
@@ -55,7 +55,7 @@ export default function TermsPage() {
           To the maximum extent permitted by applicable law, neither party shall be liable for indirect, incidental, or consequential damages. These terms are governed by and construed in accordance with the laws of India, and the courts located in <strong>Pune, Maharashtra</strong> shall have exclusive jurisdiction over any disputes.
         </p>
 
-        <div className="p-4 rounded-xl glass-panel border border-ink/10 text-xs space-y-1 text-ink/75">
+        <div className="p-4 rounded-xl glass-panel border border-ink/10 text-xs space-y-1 text-ink/80">
           <p className="font-bold text-ink">Mitratech Services (OPC) Pvt Ltd</p>
           <p>Handewadi, Hadapsar, Pune, Maharashtra 411028, India</p>
           <p>Email: <a href="mailto:support@mitratechservices.in" className="text-accent hover:underline">support@mitratechservices.in</a></p>

@@ -26,7 +26,7 @@ export function AboutPreview() {
               <span className="ping-dot" />
               <span>Pune Senior Studio</span>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-ink/70">Direct senior engineer collaboration from day one. Zero outsourcing layers.</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink/80">Direct senior engineer collaboration from day one. Zero outsourcing layers.</p>
           </div>
         </div>
 
@@ -47,7 +47,7 @@ export function AboutPreview() {
                 </span>
                 <span>Our Mission</span>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-ink/65">
+              <p className="mt-3 text-sm leading-relaxed text-ink/75">
                 To eliminate fragile code and slow interfaces by delivering battle-tested Next.js platforms and measurable client growth.
               </p>
             </div>
@@ -58,7 +58,7 @@ export function AboutPreview() {
                 </span>
                 <span>Our Approach</span>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-ink/65">
+              <p className="mt-3 text-sm leading-relaxed text-ink/75">
                 Strict type-safety, 100% intellectual property ownership, and agile 2-week sprint releases with zero hidden fees.
               </p>
             </div>

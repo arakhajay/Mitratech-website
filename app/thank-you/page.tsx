@@ -24,7 +24,7 @@ export default function ThankYouPage() {
           Inquiry Successfully Received!
         </h1>
 
-        <p className="text-ink/75 text-sm sm:text-base leading-relaxed">
+        <p className="text-ink/80 text-sm sm:text-base leading-relaxed">
           Thank you for reaching out to MitraTech. Our team in Pune is reviewing your project details and will send a custom proposal and schedule a discovery call within 24 hours.
         </p>
 

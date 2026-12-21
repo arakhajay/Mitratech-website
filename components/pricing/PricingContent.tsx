@@ -29,13 +29,13 @@ export function PricingContent() {
           Invest in High-Performing <span className="gradient-text-blue-purple">Digital Growth.</span>
         </h1>
 
-        <p className="text-ink/75 text-base sm:text-lg max-w-xl mx-auto">
+        <p className="text-ink/80 text-base sm:text-lg max-w-xl mx-auto">
           No hidden fees or surprise invoices. Choose a plan tailored to your business stage or request a custom milestone quote.
         </p>
 
         {/* Toggle Billing */}
         <div className="flex items-center justify-center space-x-4 pt-4">
-          <span className={`text-xs font-semibold ${!isAnnual ? "text-ink" : "text-ink/60"}`}>
+          <span className={`text-xs font-semibold ${!isAnnual ? "text-ink" : "text-ink/70"}`}>
             Monthly Billing
           </span>
           <button
@@ -49,7 +49,7 @@ export function PricingContent() {
               }`}
             />
           </button>
-          <span className={`text-xs font-semibold flex items-center space-x-1.5 ${isAnnual ? "text-ink" : "text-ink/60"}`}>
+          <span className={`text-xs font-semibold flex items-center space-x-1.5 ${isAnnual ? "text-ink" : "text-ink/70"}`}>
             <span>Annual Billing</span>
             <span className="px-2 py-0.5 rounded-full bg-success/10 text-success text-[10px] font-bold">
               Save 20%
@@ -83,7 +83,7 @@ export function PricingContent() {
                 <div className="space-y-6">
                   <div>
                     <h3 className="text-xl font-bold font-heading text-ink">{plan.name}</h3>
-                    <p className="text-xs text-ink/60 mt-1">{plan.description}</p>
+                    <p className="text-xs text-ink/70 mt-1">{plan.description}</p>
                   </div>
 
                   {isEnterprise ? (
@@ -100,7 +100,7 @@ export function PricingContent() {
                       <span className="text-3xl sm:text-4xl font-bold font-heading text-ink">
                         ₹{price.toLocaleString("en-IN")}
                       </span>
-                      <span className="text-xs text-ink/60">/ project</span>
+                      <span className="text-xs text-ink/70">/ project</span>
                     </div>
                   )}
 
@@ -116,17 +116,17 @@ export function PricingContent() {
                   </button>
 
                   <div className="space-y-2.5 pt-4 border-t border-ink/10">
-                    <div className="text-xs font-bold text-ink/75 uppercase tracking-wider">What's Included:</div>
+                    <div className="text-xs font-bold text-ink/80 uppercase tracking-wider">What's Included:</div>
                     {plan.features.map((feat, i) => (
-                      <div key={i} className="flex items-start space-x-2.5 text-xs text-ink/75">
+                      <div key={i} className="flex items-start space-x-2.5 text-xs text-ink/80">
                         <Check className="w-4 h-4 text-success shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </div>
                     ))}
 
                     {plan.notIncluded.map((feat, i) => (
-                      <div key={i} className="flex items-start space-x-2.5 text-xs text-ink/50 line-through">
-                        <X className="w-4 h-4 text-ink/35 shrink-0 mt-0.5" />
+                      <div key={i} className="flex items-start space-x-2.5 text-xs text-ink/60 line-through">
+                        <X className="w-4 h-4 text-ink/55 shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </div>
                     ))}
@@ -142,7 +142,7 @@ export function PricingContent() {
       <section className="max-w-6xl mx-auto px-4 space-y-8">
         <div className="text-center">
           <h2 className="text-3xl font-bold font-heading text-ink">Detailed Feature Matrix</h2>
-          <p className="text-ink/60 text-sm mt-1">Compare capabilities across Starter, Pro, and Enterprise tiers.</p>
+          <p className="text-ink/70 text-sm mt-1">Compare capabilities across Starter, Pro, and Enterprise tiers.</p>
         </div>
 
         <div className="rounded-2xl glass-panel border border-ink/10 overflow-x-auto">
@@ -150,7 +150,7 @@ export function PricingContent() {
             <thead>
               <tr className="border-b border-ink/10 bg-white">
                 <th className="p-4 text-ink font-bold font-heading">Features</th>
-                <th className="p-4 text-ink/75 font-semibold text-center">Starter</th>
+                <th className="p-4 text-ink/80 font-semibold text-center">Starter</th>
                 <th className="p-4 text-accent font-semibold text-center">Pro Growth</th>
                 <th className="p-4 text-accent font-semibold text-center">Enterprise</th>
               </tr>
@@ -165,24 +165,24 @@ export function PricingContent() {
                   </tr>
                   {cat.features.map((feat, j) => (
                     <tr key={j} className="border-b border-ink/10 hover:bg-paper-2">
-                      <td className="p-4 text-ink/75 font-medium">{feat.name}</td>
-                      <td className="p-4 text-center text-ink/60">
+                      <td className="p-4 text-ink/80 font-medium">{feat.name}</td>
+                      <td className="p-4 text-center text-ink/70">
                         {typeof feat.starter === "boolean" ? (
-                          feat.starter ? <Check className="w-4 h-4 text-success mx-auto" /> : <X className="w-4 h-4 text-ink/35 mx-auto" />
+                          feat.starter ? <Check className="w-4 h-4 text-success mx-auto" /> : <X className="w-4 h-4 text-ink/55 mx-auto" />
                         ) : (
                           feat.starter
                         )}
                       </td>
                       <td className="p-4 text-center text-accent font-semibold">
                         {typeof feat.pro === "boolean" ? (
-                          feat.pro ? <Check className="w-4 h-4 text-success mx-auto" /> : <X className="w-4 h-4 text-ink/35 mx-auto" />
+                          feat.pro ? <Check className="w-4 h-4 text-success mx-auto" /> : <X className="w-4 h-4 text-ink/55 mx-auto" />
                         ) : (
                           feat.pro
                         )}
                       </td>
                       <td className="p-4 text-center text-accent font-semibold">
                         {typeof feat.enterprise === "boolean" ? (
-                          feat.enterprise ? <Check className="w-4 h-4 text-success mx-auto" /> : <X className="w-4 h-4 text-ink/35 mx-auto" />
+                          feat.enterprise ? <Check className="w-4 h-4 text-success mx-auto" /> : <X className="w-4 h-4 text-ink/55 mx-auto" />
                         ) : (
                           feat.enterprise
                         )}

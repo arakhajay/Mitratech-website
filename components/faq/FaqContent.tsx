@@ -42,13 +42,13 @@ export function FaqContent() {
 
         <div className="max-w-xl mx-auto space-y-4">
           <div className="relative">
-            <Search className="absolute left-4 top-3.5 w-5 h-5 text-ink/60" />
+            <Search className="absolute left-4 top-3.5 w-5 h-5 text-ink/70" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search questions or keywords..."
-              className="w-full pl-12 pr-4 py-3 rounded-xl bg-white border border-ink/10 text-ink placeholder:text-ink/40 text-sm focus:outline-none focus:border-accent/50"
+              className="w-full pl-12 pr-4 py-3 rounded-xl bg-white border border-ink/10 text-ink placeholder:text-ink/55 text-sm focus:outline-none focus:border-accent/50"
             />
           </div>
 
@@ -60,7 +60,7 @@ export function FaqContent() {
                 className={`px-4 py-2 rounded-xl text-xs font-semibold transition-[color,background-color,border-color,transform,opacity,box-shadow] ${
                   activeCategory === cat
                     ? "bg-ink text-white shadow-lg "
-                    : "bg-white text-ink/60 hover:text-ink hover:bg-paper-2"
+                    : "bg-white text-ink/70 hover:text-ink hover:bg-paper-2"
                 }`}
               >
                 {cat}
@@ -95,7 +95,7 @@ export function FaqContent() {
               </button>
 
               <div
-                className={`px-6 pb-6 text-xs sm:text-sm text-ink/75 leading-relaxed border-t border-ink/10 pt-4 ${
+                className={`px-6 pb-6 text-xs sm:text-sm text-ink/80 leading-relaxed border-t border-ink/10 pt-4 ${
                   isOpen ? "block" : "hidden"
                 }`}
               >
