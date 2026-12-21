@@ -39,12 +39,12 @@ export function ProcessTimeline() {
                 <span className={`text-5xl font-bold tracking-tight transition-colors duration-300 ${first ? "text-accent" : "text-ink/15 group-hover:text-accent"}`}>
                   {item.step}
                 </span>
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-paper-2 text-ink/50 transition-colors duration-300 group-hover:bg-accent/10 group-hover:text-accent">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-paper-2 text-ink/60 transition-colors duration-300 group-hover:bg-accent/10 group-hover:text-accent">
                   <IconComp className="h-5 w-5" />
                 </span>
               </div>
               <h3 className="mt-6 text-lg font-bold tracking-tight">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink/60">{item.desc}</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink/70">{item.desc}</p>
             </li>
           );
         })}

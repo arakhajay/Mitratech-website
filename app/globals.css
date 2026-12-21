@@ -11,6 +11,7 @@
     --white: 255 255 255;
     --accent: 67 97 238;
     --accent-deep: 47 72 200;
+    --accent-soft: 201 211 255;
     --success: 22 163 74;
     --danger: 220 38 38;
     --star: 245 158 11;
@@ -56,14 +57,14 @@
   /* Section heads */
   .h-hero { font-weight: 800; font-size: clamp(2.6rem, 6vw, 5.25rem); line-height: 1.02; letter-spacing: -0.04em; }
   .h-section { font-weight: 700; font-size: clamp(1.875rem, 3vw, 2.75rem); line-height: 1.12; letter-spacing: -0.03em; }
-  .lead { font-size: 1.125rem; line-height: 1.65; color: rgb(var(--ink) / 0.68); }
-  .kicker { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--ink) / 0.5); }
+  .lead { font-size: 1.125rem; line-height: 1.65; color: rgb(var(--ink) / 0.76); }
+  .kicker { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--ink) / 0.6); }
 
   .pill-label {
     display: inline-flex; align-items: center; gap: 0.5rem;
     padding: 0.375rem 0.875rem; border-radius: 9999px;
     background: rgb(var(--white) / 0.85); border: 1px solid rgb(var(--ink) / 0.08);
-    font-size: 0.8125rem; font-weight: 500; color: rgb(var(--ink) / 0.75);
+    font-size: 0.8125rem; font-weight: 500; color: rgb(var(--ink) / 0.85);
     box-shadow: var(--shadow-card);
   }
 
@@ -77,11 +78,18 @@
   .card-hover:hover { transform: translateY(-2px); border-color: rgb(var(--ink) / 0.16); box-shadow: var(--shadow-lift); }
 
   .glass {
-    background: rgb(var(--white) / 0.82);
+    background: rgb(var(--white) / 0.96);
     -webkit-backdrop-filter: blur(24px) saturate(1.6);
     backdrop-filter: blur(24px) saturate(1.6);
     border: 1px solid rgb(var(--white) / 0.9);
     box-shadow: var(--shadow-float);
+  }
+
+  /* Dropdowns and drawers: solid, so nothing behind them shows through the text */
+  .menu-panel {
+    background: rgb(var(--white));
+    border: 1px solid rgb(var(--ink) / 0.08);
+    box-shadow: 0 28px 70px -16px rgb(var(--ink) / 0.28), 0 4px 14px rgb(var(--ink) / 0.06);
   }
 
   .icon-tile {
@@ -104,7 +112,9 @@
   .btn-sweep {
     color: rgb(var(--ink));
     background-image: linear-gradient(to right, rgb(var(--accent)) 33%, rgb(var(--white)) 33%);
+    background-color: rgb(var(--white));
     background-size: 300% 100%;
+    background-repeat: no-repeat;
     background-position: 100% 0;
     border: 1px solid rgb(var(--ink) / 0.1);
     box-shadow: 0 6px 24px -8px rgb(var(--ink) / 0.25);
@@ -126,7 +136,7 @@
     padding: 0.75rem 1rem; font-size: 0.9375rem;
     transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
   }
-  .field::placeholder { color: rgb(var(--ink) / 0.4); }
+  .field::placeholder { color: rgb(var(--ink) / 0.5); }
   .field:focus { outline: none; border-color: rgb(var(--accent)); box-shadow: 0 0 0 3px rgb(var(--accent) / 0.15); }
 
   /* Hero silk background: a cool gradient with two slow white sheens */

@@ -10,7 +10,7 @@ export default function NotFound() {
 
         <h1 className="text-2xl font-bold font-heading text-ink">Page Not Found</h1>
 
-        <p className="text-xs sm:text-sm text-ink/60">
+        <p className="text-xs sm:text-sm text-ink/70">
           The page you are looking for might have been removed, renamed, or is temporarily unavailable.
         </p>
 

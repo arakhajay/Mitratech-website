@@ -63,10 +63,10 @@ export function ProductsShowcase() {
                       <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-accent">{p.sub}</p>
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-full bg-paper-2 px-3 py-1 text-[11px] font-semibold text-ink/65">{p.tag}</span>
+                  <span className="shrink-0 rounded-full bg-paper-2 px-3 py-1 text-[11px] font-semibold text-ink/75">{p.tag}</span>
                 </div>
 
-                <p className="mt-6 leading-relaxed text-ink/70">{p.body}</p>
+                <p className="mt-6 leading-relaxed text-ink/80">{p.body}</p>
 
                 <ul className="mt-6 space-y-3 text-sm font-medium text-ink/80">
                   {p.points.map((pt) => (
@@ -83,7 +83,7 @@ export function ProductsShowcase() {
                   <span>{p.launch.label}</span>
                   <ExternalLink className="h-4 w-4" />
                 </a>
-                <Link href={p.more} className="group flex items-center gap-1.5 text-sm font-semibold text-ink/60 transition-colors duration-200 hover:text-ink">
+                <Link href={p.more} className="group flex items-center gap-1.5 text-sm font-semibold text-ink/70 transition-colors duration-200 hover:text-ink">
                   <span>Read Full Technical Architecture</span>
                   <ArrowRight className="h-4 w-4 text-accent transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>

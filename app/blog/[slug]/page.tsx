@@ -80,7 +80,7 @@ export default async function BlogPostPage({ params }: Props) {
       <article className="max-w-4xl mx-auto px-4 space-y-8">
         <Link
           href="/blog"
-          className="inline-flex items-center space-x-2 text-xs font-semibold text-ink/60 hover:text-accent transition-colors"
+          className="inline-flex items-center space-x-2 text-xs font-semibold text-ink/70 hover:text-accent transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Articles</span>
@@ -94,14 +94,14 @@ export default async function BlogPostPage({ params }: Props) {
             {post.title}
           </h1>
 
-          <div className="flex items-center space-x-6 text-xs text-ink/60 pt-2 border-t border-ink/10">
+          <div className="flex items-center space-x-6 text-xs text-ink/70 pt-2 border-t border-ink/10">
             <div className="flex items-center space-x-2">
               <div className="relative w-8 h-8 rounded-full overflow-hidden">
                 <Image src={post.author.avatar} alt={post.author.name} fill className="object-cover" />
               </div>
               <div>
                 <div className="text-ink font-semibold">{post.author.name}</div>
-                <div className="text-[10px] text-ink/50">{post.author.role}</div>
+                <div className="text-[10px] text-ink/60">{post.author.role}</div>
               </div>
             </div>
 
@@ -146,7 +146,7 @@ export default async function BlogPostPage({ params }: Props) {
                   <span>Explore Engineering Services</span>
                   <ArrowRight className="w-3.5 h-3.5 text-accent" />
                 </div>
-                <p className="text-[11px] text-ink/60 mt-1">
+                <p className="text-[11px] text-ink/70 mt-1">
                   Full-stack Next.js web applications, UI/UX, and growth campaigns.
                 </p>
               </div>
@@ -164,7 +164,7 @@ export default async function BlogPostPage({ params }: Props) {
                   <span>Explore Proprietary SaaS</span>
                   <ArrowRight className="w-3.5 h-3.5 text-accent" />
                 </div>
-                <p className="text-[11px] text-ink/60 mt-1">
+                <p className="text-[11px] text-ink/70 mt-1">
                   Zivox Agent AI customer support & LeadSpark B2B scraping tools.
                 </p>
               </div>
@@ -177,7 +177,7 @@ export default async function BlogPostPage({ params }: Props) {
           <Tag className="w-4 h-4 text-accent" />
           <div className="flex flex-wrap gap-2">
             {post.tags.map((tag, i) => (
-              <span key={i} className="px-3 py-1 rounded-lg bg-white border border-ink/10 text-xs text-ink/60">
+              <span key={i} className="px-3 py-1 rounded-lg bg-white border border-ink/10 text-xs text-ink/70">
                 #{tag}
               </span>
             ))}

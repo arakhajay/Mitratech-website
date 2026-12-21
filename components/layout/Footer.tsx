@@ -46,10 +46,10 @@ export function Footer() {
   )}`;
 
   const head = "mb-4 text-sm font-bold text-ink";
-  const link = "text-sm text-ink/60 transition-colors duration-200 hover:text-ink";
+  const link = "text-sm text-ink/70 transition-colors duration-200 hover:text-ink";
 
   return (
-    <footer className="silk border-t border-ink/5 pb-10 pt-16">
+    <footer className="silk border-t border-ink/5 pb-28 pt-16 sm:pb-24">
       <div className="container-x">
         {/* Newsletter card */}
         <div className="card grid items-center gap-8 p-8 sm:p-10 lg:grid-cols-2">
@@ -90,7 +90,7 @@ export function Footer() {
             <Link href="/" className="inline-flex" aria-label="MitraTech Home">
               <Logo className="h-10 w-auto" />
             </Link>
-            <p className="max-w-sm text-sm leading-relaxed text-ink/60">{COMPANY_INFO.aboutShort}</p>
+            <p className="max-w-sm text-sm leading-relaxed text-ink/70">{COMPANY_INFO.aboutShort}</p>
             <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm">
               <MessageCircle className="h-4 w-4 text-success" />
               <span>Chat on WhatsApp</span>
@@ -133,7 +133,7 @@ export function Footer() {
 
           <div className="lg:col-span-3">
             <h4 className={head}>Reach Us</h4>
-            <ul className="space-y-3 text-sm text-ink/60">
+            <ul className="space-y-3 text-sm text-ink/70">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <span>{COMPANY_INFO.contact.address}</span>
@@ -154,7 +154,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 pt-8 text-xs text-ink/50 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 pt-8 text-xs text-ink/60 sm:flex-row">
           <p>© {new Date().getFullYear()} Mitratech Services (OPC) Pvt Ltd. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-ink">Privacy Policy</Link>

@@ -50,7 +50,7 @@ export default function ProductsPage() {
             Proprietary SaaS <span className="gradient-text-blue-purple">& AI Platforms</span>
           </h1>
 
-          <p className="text-ink/75 text-base sm:text-lg leading-relaxed">
+          <p className="text-ink/80 text-base sm:text-lg leading-relaxed">
             In addition to custom client engineering, MitraTech builds and operates enterprise-grade SaaS products that empower businesses to automate customer engagement and accelerate growth.
           </p>
         </div>
@@ -106,17 +106,17 @@ export default function ProductsPage() {
                 </div>
 
                 {/* Description & Key Highlights */}
-                <p className="text-sm text-ink/75 leading-relaxed">
+                <p className="text-sm text-ink/80 leading-relaxed">
                   {product.fullDescription}
                 </p>
 
                 <div className="space-y-2 pt-2 border-t border-ink/10">
-                  <span className="text-xs font-bold text-ink/60 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-ink/70 uppercase tracking-wider">
                     Core Capabilities:
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {product.keyHighlights.map((highlight, idx) => (
-                      <div key={idx} className="flex items-start space-x-2 text-xs text-ink/75">
+                      <div key={idx} className="flex items-start space-x-2 text-xs text-ink/80">
                         <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" />
                         <span>{highlight}</span>
                       </div>
@@ -129,7 +129,7 @@ export default function ProductsPage() {
                   {product.stats.map((st, i) => (
                     <div key={i} className="p-2.5 rounded-xl bg-white border border-ink/10 text-center">
                       <div data-count className="text-base font-bold text-accent font-heading">{st.value}</div>
-                      <div className="text-[10px] text-ink/60 truncate">{st.label}</div>
+                      <div className="text-[10px] text-ink/70 truncate">{st.label}</div>
                     </div>
                   ))}
                 </div>

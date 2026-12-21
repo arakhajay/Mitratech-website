@@ -51,7 +51,7 @@ export default function ServicesPage() {
           <span className="gradient-text-blue-purple">Enterprise Growth.</span>
         </h1>
 
-        <p className="text-ink/75 text-base sm:text-lg max-w-2xl mx-auto">
+        <p className="text-ink/80 text-base sm:text-lg max-w-2xl mx-auto">
           We combine cutting-edge software architecture, human-centric UI/UX design, and targeted digital marketing to build products that scale.
         </p>
       </section>
@@ -69,7 +69,7 @@ export default function ServicesPage() {
                   <div className="p-3.5 rounded-xl bg-white border border-ink/10">
                     {iconMap[service.iconName]}
                   </div>
-                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-paper-2 text-ink/75 border border-ink/10">
+                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-paper-2 text-ink/80 border border-ink/10">
                     From {service.pricingStarting}
                   </span>
                 </div>
@@ -78,16 +78,16 @@ export default function ServicesPage() {
                   {service.title}
                 </h2>
 
-                <p className="text-xs sm:text-sm text-ink/60 leading-relaxed">
+                <p className="text-xs sm:text-sm text-ink/70 leading-relaxed">
                   {service.fullDescription}
                 </p>
 
                 {/* Subcategories list */}
                 <div className="space-y-2 pt-2">
-                  <span className="text-xs font-bold text-ink/75 uppercase tracking-wider block">Key Offerings:</span>
+                  <span className="text-xs font-bold text-ink/80 uppercase tracking-wider block">Key Offerings:</span>
                   <div className="grid grid-cols-2 gap-1.5">
                     {service.subCategories.slice(0, 6).map((sub, i) => (
-                      <span key={i} className="text-[11px] text-ink/60 flex items-center space-x-1">
+                      <span key={i} className="text-[11px] text-ink/70 flex items-center space-x-1">
                         <CheckCircle2 className="w-3 h-3 text-accent shrink-0" />
                         <span className="truncate">{sub}</span>
                       </span>

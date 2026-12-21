@@ -77,7 +77,7 @@ export function QuickConsultModal({ isOpen, onClose, defaultService }: QuickCons
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-full text-ink/60 hover:text-ink hover:bg-paper-2 transition-colors"
+          className="absolute top-4 right-4 p-2 rounded-full text-ink/70 hover:text-ink hover:bg-paper-2 transition-colors"
           aria-label="Close Modal"
         >
           <X className="w-5 h-5" />
@@ -89,7 +89,7 @@ export function QuickConsultModal({ isOpen, onClose, defaultService }: QuickCons
               <CheckCircle2 className="w-10 h-10 animate-bounce" />
             </div>
             <h3 className="text-2xl font-bold text-ink font-heading">Inquiry Delivered!</h3>
-            <p className="text-ink/75 max-w-md mx-auto text-sm">
+            <p className="text-ink/80 max-w-md mx-auto text-sm">
               Your message has been sent to <span className="text-accent font-semibold">support@mitratechservices.in</span>. A Senior Solutions Architect will contact you within 24 hours.
             </p>
             <button
@@ -108,7 +108,7 @@ export function QuickConsultModal({ isOpen, onClose, defaultService }: QuickCons
             <h2 className="text-2xl sm:text-3xl font-bold text-ink font-heading mb-2">
               Get Free Project Consultation
             </h2>
-            <p className="text-ink/60 text-sm mb-6">
+            <p className="text-ink/70 text-sm mb-6">
               Fill in your requirements below. Inquiries are sent directly to <span className="text-accent font-semibold">support@mitratechservices.in</span>.
             </p>
 
@@ -122,23 +122,23 @@ export function QuickConsultModal({ isOpen, onClose, defaultService }: QuickCons
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-ink/75 mb-1">Full Name *</label>
+                  <label className="block text-xs font-medium text-ink/80 mb-1">Full Name *</label>
                   <input
                     {...register("fullName")}
                     type="text"
                     placeholder="John Doe"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-paper-2 border border-ink/10 text-ink placeholder:text-ink/40 focus:outline-none focus:border-accent/50 text-sm transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-paper-2 border border-ink/10 text-ink placeholder:text-ink/55 focus:outline-none focus:border-accent/50 text-sm transition-colors"
                   />
                   {errors.fullName && <p className="text-danger text-xs mt-1">{errors.fullName.message}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-ink/75 mb-1">Email Address *</label>
+                  <label className="block text-xs font-medium text-ink/80 mb-1">Email Address *</label>
                   <input
                     {...register("email")}
                     type="email"
                     placeholder="john@company.com"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-paper-2 border border-ink/10 text-ink placeholder:text-ink/40 focus:outline-none focus:border-accent/50 text-sm transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-paper-2 border border-ink/10 text-ink placeholder:text-ink/55 focus:outline-none focus:border-accent/50 text-sm transition-colors"
                   />
                   {errors.email && <p className="text-danger text-xs mt-1">{errors.email.message}</p>}
                 </div>
@@ -146,18 +146,18 @@ export function QuickConsultModal({ isOpen, onClose, defaultService }: QuickCons
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-ink/75 mb-1">Phone Number *</label>
+                  <label className="block text-xs font-medium text-ink/80 mb-1">Phone Number *</label>
                   <input
                     {...register("phone")}
                     type="tel"
                     placeholder="+91 98765 43210"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-paper-2 border border-ink/10 text-ink placeholder:text-ink/40 focus:outline-none focus:border-accent/50 text-sm transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-paper-2 border border-ink/10 text-ink placeholder:text-ink/55 focus:outline-none focus:border-accent/50 text-sm transition-colors"
                   />
                   {errors.phone && <p className="text-danger text-xs mt-1">{errors.phone.message}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-ink/75 mb-1">Required Service *</label>
+                  <label className="block text-xs font-medium text-ink/80 mb-1">Required Service *</label>
                   <select
                     {...register("service")}
                     className="w-full px-3.5 py-2.5 rounded-lg bg-paper-2 border border-ink/10 text-ink focus:outline-none focus:border-accent/50 text-sm transition-colors"
@@ -173,12 +173,12 @@ export function QuickConsultModal({ isOpen, onClose, defaultService }: QuickCons
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-ink/75 mb-1">Project Details *</label>
+                <label className="block text-xs font-medium text-ink/80 mb-1">Project Details *</label>
                 <textarea
                   {...register("message")}
                   rows={3}
                   placeholder="Tell us briefly about your goals, key features, or vision..."
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-paper-2 border border-ink/10 text-ink placeholder:text-ink/40 focus:outline-none focus:border-accent/50 text-sm transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-paper-2 border border-ink/10 text-ink placeholder:text-ink/55 focus:outline-none focus:border-accent/50 text-sm transition-colors"
                 />
                 {errors.message && <p className="text-danger text-xs mt-1">{errors.message.message}</p>}
               </div>

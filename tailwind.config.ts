@@ -14,7 +14,7 @@ const config: Config = {
         ink: c("ink"),
         paper: { DEFAULT: c("paper"), 2: c("paper-2") },
         white: c("white"),
-        accent: { DEFAULT: c("accent"), deep: c("accent-deep"), hover: c("accent-deep"), light: c("accent") },
+        accent: { DEFAULT: c("accent"), deep: c("accent-deep"), hover: c("accent-deep"), light: c("accent"), soft: c("accent-soft") },
         success: c("success"),
         danger: c("danger"),
         star: c("star"),

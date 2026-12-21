@@ -63,13 +63,13 @@ export function FaqCard({
   return (
     <div className={`card reveal overflow-hidden ${isOpen ? "shadow-lift" : ""}`} style={{ ["--i" as string]: index % 3 }}>
       <button onClick={onToggle} aria-expanded={isOpen} className="flex w-full items-center gap-4 p-5 text-left sm:p-6">
-        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 ${isOpen ? "bg-accent/10 text-accent" : "bg-paper-2 text-ink/50"}`}>
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 ${isOpen ? "bg-accent/10 text-accent" : "bg-paper-2 text-ink/60"}`}>
           <MessageCircleQuestion className="h-4 w-4" />
         </span>
         <span className="flex-1 text-[15px] font-bold text-ink sm:text-base">{question}</span>
-        <ChevronDown className={`h-5 w-5 shrink-0 text-ink/40 transition-transform duration-300 ${isOpen ? "rotate-180 text-accent" : ""}`} />
+        <ChevronDown className={`h-5 w-5 shrink-0 text-ink/55 transition-transform duration-300 ${isOpen ? "rotate-180 text-accent" : ""}`} />
       </button>
-      <div className={`px-5 pb-6 pl-[4.25rem] text-sm leading-relaxed text-ink/70 sm:px-6 sm:pl-[4.75rem] ${isOpen ? "block" : "hidden"}`}>{answer}</div>
+      <div className={`px-5 pb-6 pl-[4.25rem] text-sm leading-relaxed text-ink/80 sm:px-6 sm:pl-[4.75rem] ${isOpen ? "block" : "hidden"}`}>{answer}</div>
     </div>
   );
 }

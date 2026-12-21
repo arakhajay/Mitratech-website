@@ -32,7 +32,7 @@ export default function PortfolioPage() {
           Client Portfolio & <span className="gradient-text-blue-purple">Success Stories.</span>
         </h1>
 
-        <p className="text-ink/75 text-base sm:text-lg max-w-2xl mx-auto">
+        <p className="text-ink/80 text-base sm:text-lg max-w-2xl mx-auto">
           Explore how we help startups and enterprises architect scalable web applications, modern e-commerce stores, and high-converting digital solutions.
         </p>
 
@@ -46,7 +46,7 @@ export default function PortfolioPage() {
                 className={`px-5 py-2.5 rounded-xl text-xs font-semibold transition-[color,background-color,border-color,transform,opacity,box-shadow] ${
                   activeCategory === cat
                     ? "bg-ink text-white shadow-lg "
-                    : "bg-white text-ink/60 hover:text-ink hover:bg-paper-2"
+                    : "bg-white text-ink/70 hover:text-ink hover:bg-paper-2"
                 }`}
               >
                 {cat}
@@ -79,11 +79,11 @@ export default function PortfolioPage() {
                   </div>
 
                   <div className="p-6 space-y-3">
-                    <div className="text-xs text-ink/60 font-medium">Client: {project.client}</div>
+                    <div className="text-xs text-ink/70 font-medium">Client: {project.client}</div>
                     <h3 className="text-lg font-bold font-heading text-ink group-hover:text-accent transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-xs text-ink/60 leading-relaxed">
+                    <p className="text-xs text-ink/70 leading-relaxed">
                       {project.summary}
                     </p>
 
@@ -91,7 +91,7 @@ export default function PortfolioPage() {
                       {project.results.map((res, i) => (
                         <div key={i} className="p-2 rounded-lg bg-white border border-ink/10 text-center">
                           <div className="text-sm font-bold text-accent font-heading">{res.value}</div>
-                          <div className="text-[10px] text-ink/60 truncate">{res.label}</div>
+                          <div className="text-[10px] text-ink/70 truncate">{res.label}</div>
                         </div>
                       ))}
                     </div>
@@ -112,7 +112,7 @@ export default function PortfolioPage() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center space-x-1 text-xs text-ink/60 hover:text-accent transition-colors"
+                      className="inline-flex items-center space-x-1 text-xs text-ink/70 hover:text-accent transition-colors"
                     >
                       <span>Live Site</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -132,7 +132,7 @@ export default function PortfolioPage() {
               <h2 className="text-2xl sm:text-3xl font-bold font-heading text-ink">
                 Case Studies & Portfolio Updating
               </h2>
-              <p className="text-ink/75 text-sm sm:text-base leading-relaxed max-w-xl mx-auto">
+              <p className="text-ink/80 text-sm sm:text-base leading-relaxed max-w-xl mx-auto">
                 We are curating and uploading our latest client case studies, web applications, and enterprise projects. In the meantime, you can reach out directly for private demonstrations and live client references.
               </p>
             </div>
@@ -146,7 +146,7 @@ export default function PortfolioPage() {
               </Link>
               <Link
                 href="/products"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white hover:bg-paper-2 border border-ink/10 text-ink/75 hover:text-ink text-xs font-semibold transition-[color,background-color,border-color,transform,opacity,box-shadow]"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white hover:bg-paper-2 border border-ink/10 text-ink/80 hover:text-ink text-xs font-semibold transition-[color,background-color,border-color,transform,opacity,box-shadow]"
               >
                 Explore Proprietary SaaS Products
               </Link>

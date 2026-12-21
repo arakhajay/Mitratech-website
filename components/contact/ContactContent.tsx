@@ -76,7 +76,7 @@ export function ContactContent() {
           Let's Discuss Your Next <span className="gradient-text-blue-purple">Digital Product.</span>
         </h1>
 
-        <p className="text-ink/75 text-base sm:text-lg max-w-xl mx-auto">
+        <p className="text-ink/80 text-base sm:text-lg max-w-xl mx-auto">
           Have a question or looking to start a new project? Submit your inquiry below to deliver details directly to <span className="text-accent font-semibold">support@mitratechservices.in</span>.
         </p>
       </section>
@@ -95,7 +95,7 @@ export function ContactContent() {
                 </div>
                 <div>
                   <div className="font-bold text-ink">Office Location</div>
-                  <div className="text-ink/60 mt-0.5">{COMPANY_INFO.contact.address}</div>
+                  <div className="text-ink/70 mt-0.5">{COMPANY_INFO.contact.address}</div>
                 </div>
               </div>
 
@@ -105,7 +105,7 @@ export function ContactContent() {
                 </div>
                 <div>
                   <div className="font-bold text-ink">Phone Support</div>
-                  <a href={COMPANY_INFO.contact.telLink} className="text-ink/75 hover:text-accent transition-colors">
+                  <a href={COMPANY_INFO.contact.telLink} className="text-ink/80 hover:text-accent transition-colors">
                     {COMPANY_INFO.contact.phone}
                   </a>
                 </div>
@@ -129,7 +129,7 @@ export function ContactContent() {
                 </div>
                 <div>
                   <div className="font-bold text-ink">Business Hours</div>
-                  <div className="text-ink/60">{COMPANY_INFO.contact.hours}</div>
+                  <div className="text-ink/70">{COMPANY_INFO.contact.hours}</div>
                 </div>
               </div>
             </div>
@@ -152,7 +152,7 @@ export function ContactContent() {
             <div className="space-y-2">
               <MapPin className="w-8 h-8 text-accent mx-auto animate-bounce" />
               <h3 className="text-base font-bold font-heading text-ink">Pune Headquarters</h3>
-              <p className="text-xs text-ink/60">Handewadi, Hadapsar, Pune, Maharashtra 411028</p>
+              <p className="text-xs text-ink/70">Handewadi, Hadapsar, Pune, Maharashtra 411028</p>
             </div>
           </div>
         </div>
@@ -165,7 +165,7 @@ export function ContactContent() {
                 <CheckCircle2 className="w-12 h-12 animate-bounce" />
               </div>
               <h2 className="text-3xl font-bold text-ink font-heading">Inquiry Submitted Successfully!</h2>
-              <p className="text-ink/75 max-w-md mx-auto text-sm leading-relaxed">
+              <p className="text-ink/80 max-w-md mx-auto text-sm leading-relaxed">
                 Your project inquiry has been dispatched to <span className="text-accent font-semibold">support@mitratechservices.in</span>. A Senior Solutions Architect from Mitratech Services will review your requirements and reply within 24 hours.
               </p>
               
@@ -182,7 +182,7 @@ export function ContactContent() {
             <>
               <div className="space-y-1">
                 <h2 className="text-2xl font-bold font-heading text-ink">Send Us a Project Inquiry</h2>
-                <p className="text-xs text-ink/60">Inquiries are sent directly to <span className="text-accent font-semibold">support@mitratechservices.in</span></p>
+                <p className="text-xs text-ink/70">Inquiries are sent directly to <span className="text-accent font-semibold">support@mitratechservices.in</span></p>
               </div>
 
               {errorMessage && (
@@ -195,23 +195,23 @@ export function ContactContent() {
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-medium text-ink/75 mb-1">Full Name *</label>
+                    <label className="block text-xs font-medium text-ink/80 mb-1">Full Name *</label>
                     <input
                       {...register("fullName")}
                       type="text"
                       placeholder="Your Name"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-paper-2 border border-ink/10 text-ink placeholder:text-ink/40 focus:outline-none focus:border-accent/50 text-sm"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-paper-2 border border-ink/10 text-ink placeholder:text-ink/55 focus:outline-none focus:border-accent/50 text-sm"
                     />
                     {errors.fullName && <p className="text-danger text-xs mt-1">{errors.fullName.message}</p>}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-ink/75 mb-1">Email Address *</label>
+                    <label className="block text-xs font-medium text-ink/80 mb-1">Email Address *</label>
                     <input
                       {...register("email")}
                       type="email"
                       placeholder="name@company.com"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-paper-2 border border-ink/10 text-ink placeholder:text-ink/40 focus:outline-none focus:border-accent/50 text-sm"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-paper-2 border border-ink/10 text-ink placeholder:text-ink/55 focus:outline-none focus:border-accent/50 text-sm"
                     />
                     {errors.email && <p className="text-danger text-xs mt-1">{errors.email.message}</p>}
                   </div>
@@ -219,18 +219,18 @@ export function ContactContent() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-medium text-ink/75 mb-1">Phone Number *</label>
+                    <label className="block text-xs font-medium text-ink/80 mb-1">Phone Number *</label>
                     <input
                       {...register("phone")}
                       type="tel"
                       placeholder="+91 8600352657"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-paper-2 border border-ink/10 text-ink placeholder:text-ink/40 focus:outline-none focus:border-accent/50 text-sm"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-paper-2 border border-ink/10 text-ink placeholder:text-ink/55 focus:outline-none focus:border-accent/50 text-sm"
                     />
                     {errors.phone && <p className="text-danger text-xs mt-1">{errors.phone.message}</p>}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-ink/75 mb-1">Service Interested In *</label>
+                    <label className="block text-xs font-medium text-ink/80 mb-1">Service Interested In *</label>
                     <select
                       {...register("service")}
                       className="w-full px-3.5 py-2.5 rounded-xl bg-paper-2 border border-ink/10 text-ink focus:outline-none focus:border-accent/50 text-sm"
@@ -246,12 +246,12 @@ export function ContactContent() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-ink/75 mb-1">Project Message & Goals *</label>
+                  <label className="block text-xs font-medium text-ink/80 mb-1">Project Message & Goals *</label>
                   <textarea
                     {...register("message")}
                     rows={4}
                     placeholder="Describe your project vision, target timeline, or requirements..."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-paper-2 border border-ink/10 text-ink placeholder:text-ink/40 focus:outline-none focus:border-accent/50 text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-paper-2 border border-ink/10 text-ink placeholder:text-ink/55 focus:outline-none focus:border-accent/50 text-sm"
                   />
                   {errors.message && <p className="text-danger text-xs mt-1">{errors.message.message}</p>}
                 </div>

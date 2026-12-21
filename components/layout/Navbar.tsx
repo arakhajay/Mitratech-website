@@ -68,7 +68,7 @@ export function Navbar() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const linkCls = (active: boolean) =>
     `relative flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors duration-200 ${
-      active ? "text-ink" : "text-ink/70 hover:text-ink"
+      active ? "text-ink" : "text-ink/80 hover:text-ink"
     }`;
   const underline = (active: boolean) =>
     active ? <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-accent" /> : null;
@@ -106,7 +106,7 @@ export function Navbar() {
 
                     {activeDropdown === "services" && (
                       <div className="absolute left-1/2 top-full w-[680px] -translate-x-1/2 pt-4">
-                        <div className="glass rise grid grid-cols-2 gap-1 rounded-3xl p-3">
+                        <div className="menu-panel rise grid grid-cols-2 gap-1 rounded-3xl p-3">
                           {SERVICES_DATA.map((service) => (
                             <Link
                               key={service.id}
@@ -120,7 +120,7 @@ export function Navbar() {
                                   <span className="truncate">{service.title}</span>
                                   <ArrowRight className="h-3.5 w-3.5 shrink-0 -translate-x-1 text-accent opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
                                 </span>
-                                <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-ink/55">{service.shortDescription}</span>
+                                <span className="mt-0.5 line-clamp-2 block text-[13px] leading-relaxed text-ink/70">{service.shortDescription}</span>
                               </span>
                             </Link>
                           ))}
@@ -148,7 +148,7 @@ export function Navbar() {
 
                     {activeDropdown === "products" && (
                       <div className="absolute left-1/2 top-full w-[540px] -translate-x-1/2 pt-4">
-                        <div className="glass rise space-y-2 rounded-3xl p-3">
+                        <div className="menu-panel rise space-y-2 rounded-3xl p-3">
                           <div className="kicker px-3 pt-2">Proprietary SaaS Solutions</div>
                           {PRODUCTS_DATA.map((product) => (
                             <div key={product.id} className="group flex items-center justify-between rounded-2xl p-3 transition-colors duration-200 hover:bg-paper-2">
@@ -161,16 +161,16 @@ export function Navbar() {
                                 <span>
                                   <span className="flex items-center gap-2">
                                     <span className="text-sm font-bold text-ink">{product.name}</span>
-                                    <span className="rounded-full bg-paper-2 px-2 py-0.5 text-[10px] font-semibold text-ink/60">{product.badge}</span>
+                                    <span className="rounded-full bg-paper-2 px-2 py-0.5 text-[10px] font-semibold text-ink/70">{product.badge}</span>
                                   </span>
-                                  <span className="mt-0.5 line-clamp-1 block text-xs text-ink/55">{product.shortDescription}</span>
+                                  <span className="mt-0.5 line-clamp-1 block text-[13px] text-ink/70">{product.shortDescription}</span>
                                 </span>
                               </Link>
                               <a
                                 href={product.externalUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="ml-3 shrink-0 rounded-full p-2 text-ink/50 transition-colors duration-200 hover:bg-ink hover:text-white"
+                                className="ml-3 shrink-0 rounded-full p-2 text-ink/60 transition-colors duration-200 hover:bg-ink hover:text-white"
                                 title={`Visit ${product.name} Official Website`}
                               >
                                 <ExternalLink className="h-4 w-4" />
@@ -186,7 +186,7 @@ export function Navbar() {
                               <span>Explore All SaaS Products</span>
                               <ArrowRight className="h-3.5 w-3.5" />
                             </Link>
-                            <span className="text-[10px] text-ink/45">Mitratech Services (OPC) Pvt Ltd</span>
+                            <span className="text-[10px] text-ink/60">Mitratech Services (OPC) Pvt Ltd</span>
                           </div>
                         </div>
                       </div>
@@ -222,14 +222,14 @@ export function Navbar() {
 
         {/* Mobile Navigation Drawer */}
         {isMobileMenuOpen && (
-          <div className="glass rise mx-auto mt-2 max-h-[80vh] max-w-page overflow-y-auto rounded-3xl p-4 lg:hidden">
+          <div className="menu-panel rise mx-auto mt-2 max-h-[80vh] max-w-page overflow-y-auto rounded-3xl p-4 lg:hidden">
             <div className="flex flex-col gap-1">
               {navLinks.map((link) => (
                 <div key={link.name}>
                   <Link
                     href={link.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className={`block rounded-2xl px-4 py-3 text-base font-medium ${isActive(link.href) ? "bg-paper-2 text-ink" : "text-ink/75 hover:bg-paper-2"}`}
+                    className={`block rounded-2xl px-4 py-3 text-base font-medium ${isActive(link.href) ? "bg-paper-2 text-ink" : "text-ink/80 hover:bg-paper-2"}`}
                   >
                     {link.name}
                   </Link>
@@ -241,7 +241,7 @@ export function Navbar() {
                           key={srv.id}
                           href={`/services/${srv.slug}`}
                           onClick={() => setIsMobileMenuOpen(false)}
-                          className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-ink/60 hover:bg-paper-2 hover:text-ink"
+                          className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-ink/70 hover:bg-paper-2 hover:text-ink"
                         >
                           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                           <span>{srv.title}</span>
@@ -265,7 +265,7 @@ export function Navbar() {
                             href={prod.externalUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="flex items-center gap-1 text-xs text-ink/55 hover:text-accent"
+                            className="flex items-center gap-1 text-xs text-ink/65 hover:text-accent"
                           >
                             <span>Launch</span>
                             <ExternalLink className="h-3 w-3" />

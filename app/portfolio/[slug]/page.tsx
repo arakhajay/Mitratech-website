@@ -47,7 +47,7 @@ export default async function CaseStudyPage({ params }: Props) {
       <section className="max-w-5xl mx-auto px-4 space-y-6">
         <Link
           href="/portfolio"
-          className="inline-flex items-center space-x-2 text-xs font-semibold text-ink/60 hover:text-accent transition-colors"
+          className="inline-flex items-center space-x-2 text-xs font-semibold text-ink/70 hover:text-accent transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Portfolio</span>
@@ -60,11 +60,11 @@ export default async function CaseStudyPage({ params }: Props) {
           <h1 className="text-3xl sm:text-5xl font-bold font-heading text-ink tracking-tight leading-tight">
             {project.title}
           </h1>
-          <p className="text-ink/75 text-base sm:text-lg">
+          <p className="text-ink/80 text-base sm:text-lg">
             {project.summary}
           </p>
 
-          <div className="flex flex-wrap items-center gap-6 pt-2 text-xs text-ink/60 border-t border-ink/10">
+          <div className="flex flex-wrap items-center gap-6 pt-2 text-xs text-ink/70 border-t border-ink/10">
             <div>Client: <span className="text-ink font-semibold">{project.client}</span></div>
             {project.liveUrl && (
               <a
@@ -101,7 +101,7 @@ export default async function CaseStudyPage({ params }: Props) {
               <div className="text-3xl sm:text-4xl font-bold font-heading text-ink gradient-text-cyan-blue">
                 {res.value}
               </div>
-              <div className="text-xs font-semibold text-ink/75 uppercase tracking-wider">{res.label}</div>
+              <div className="text-xs font-semibold text-ink/80 uppercase tracking-wider">{res.label}</div>
             </div>
           ))}
         </div>
@@ -111,12 +111,12 @@ export default async function CaseStudyPage({ params }: Props) {
       <section className="max-w-5xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="p-8 rounded-2xl glass-panel border border-ink/10 space-y-4">
           <h2 className="text-2xl font-bold font-heading text-ink">The Challenge</h2>
-          <p className="text-sm text-ink/75 leading-relaxed">{project.challenge}</p>
+          <p className="text-sm text-ink/80 leading-relaxed">{project.challenge}</p>
         </div>
 
         <div className="p-8 rounded-2xl glass-panel border border-ink/10 space-y-4">
           <h2 className="text-2xl font-bold font-heading text-ink">Our Technical Solution</h2>
-          <p className="text-sm text-ink/75 leading-relaxed">{project.solution}</p>
+          <p className="text-sm text-ink/80 leading-relaxed">{project.solution}</p>
         </div>
       </section>
 
@@ -146,7 +146,7 @@ export default async function CaseStudyPage({ params }: Props) {
               </div>
               <div>
                 <div className="text-sm font-bold text-ink">{project.testimonial.author}</div>
-                <div className="text-xs text-ink/60">{project.testimonial.role}, {project.testimonial.company}</div>
+                <div className="text-xs text-ink/70">{project.testimonial.role}, {project.testimonial.company}</div>
               </div>
             </div>
           </div>
