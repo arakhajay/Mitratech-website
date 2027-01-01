@@ -3,6 +3,9 @@ import { SERVICES_DATA } from "@/constants/servicesData";
 import { PRODUCTS_DATA } from "@/constants/productsData";
 import { getAllBlogPosts } from "@/lib/blog";
 
+/** Keep sitemap in sync with Sanity publishes on the same cadence as the blog. */
+export const revalidate = 300;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.mitratechservices.in";
 
