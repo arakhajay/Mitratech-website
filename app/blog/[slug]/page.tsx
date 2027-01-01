@@ -13,6 +13,12 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+/** ISR: refresh post pages every 5 minutes so Sanity publishes show up without a redeploy. */
+export const revalidate = 300;
+
+/** Allow slugs that were not known at build time to be rendered on demand. */
+export const dynamicParams = true;
+
 export async function generateStaticParams() {
   const posts = await getAllBlogPosts();
   return posts.map((post) => ({

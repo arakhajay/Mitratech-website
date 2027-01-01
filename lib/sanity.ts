@@ -56,6 +56,13 @@ export interface SanityBlogPost {
   tags: string[];
 }
 
+const sanityFetchOptions = {
+  next: {
+    revalidate: 300,
+    tags: ["sanity-blog"] as string[],
+  },
+};
+
 export async function getBlogPosts(): Promise<SanityBlogPost[]> {
   const query = `*[_type == "post"] | order(publishedAt desc) {
     _id,
@@ -74,7 +81,7 @@ export async function getBlogPosts(): Promise<SanityBlogPost[]> {
   }`;
 
   try {
-    const posts = await client.fetch(query);
+    const posts = await client.fetch(query, {}, sanityFetchOptions);
     return posts;
   } catch (error) {
     console.error("Error fetching blog posts from Sanity:", error);
@@ -100,7 +107,7 @@ export async function getBlogPostBySlug(slug: string): Promise<SanityBlogPost | 
   }`;
 
   try {
-    const post = await client.fetch(query, { slug });
+    const post = await client.fetch(query, { slug }, sanityFetchOptions);
     return post || null;
   } catch (error) {
     console.error(`Error fetching blog post with slug "${slug}":`, error);
